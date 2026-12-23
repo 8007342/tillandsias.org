@@ -52,33 +52,33 @@ PIN_OVERRIDE = os.environ.get("TILLANDSIAS_PIN_OVERRIDE", "").strip() or None
 LEVELS = [
     ("level-1-five",     "Like I'm 5",
      "The simplest way of putting it that is still true.", "",
-     "v56.11.7.1",
+     "v56.12.17.1",
      ("ionantha",
       "A real tillandsia needs no soil and no pot — it drinks from the air, and borrows nothing.")),
     ("level-2-phone",    "I barely understand my phone",
      "Straight answers to what you are actually wondering: privacy, cost, and what breaks.",
      "Picks up where “like I’m 5” left off.",
-     "v56.10.20.1",
+     "v56.12.17.1",
      ("bulbosa",
       "A tillandsia is an epiphyte, not a parasite: it rests on its tree and takes nothing from it.")),
     ("level-3-power",    "I'm a power user",
      "The anatomy: what runs where, what survives a teardown, and where the sharp edges are.",
      "Assumes the two levels before it.",
-     "v56.10.20.1",
+     "v56.12.17.1",
      ("xerographica",
       "Its roots only grip; the leaves do the drinking — a plant that runs rootless.")),
     ("level-4-security", "I'm a Cyber Security expert",
      "The architecture interrogated rather than described — boundaries, egress, provenance, "
      "and what the tests do not actually test.",
      "Assumes the three levels before it.",
-     "v56.10.20.1",
+     "v56.12.17.1",
      ("usneoides",
       "Silvery leaf scales open to take water in, then trap air to keep it: every exchange "
       "across one surface.")),
     ("level-5-phd",      "I'm a MathWiz / Hacker",
      "And you would like me to be condescending about it. Very well.",
      "Assumes everything before it. Mathematics from here down.",
-     "v56.11.7.1",
+     "v56.12.17.1",
      ("caput-medusae",
       "A monocot bromeliad flowers once and dies, leaving offsets behind — the pup is never "
       "the parent.")),
@@ -684,10 +684,10 @@ tested. A green test file alone is not enough. Under a fixed scope and scoring p
 not that every possible defect is absent.</p>
 
 <p><b>At stable @@SITE_REF@@:</b> Lua extracts scenario/requirement obligations and grades recorded
-positive-test results. The rcite("scripts/lua/centicolon-grade-observed.lua#L36-L105", "grader")
+positive-test results. The rcite("scripts/lua/centicolon-grade-observed.lua#L45-L105", "grader")
 still has assertion, implementation-provenance and platform-attribution gaps; its residual is a raw count,
 not the full weighted policy below. The
-rcite("scripts/lua/check-centicolon-ratchet.lua#L4-L138", "regression check is advisory"),
+rcite("scripts/lua/check-centicolon-ratchet.lua#L4-L158", "regression check is advisory"),
 not enforced. Lua makes the metric executable; it does not by itself complete the methodology&rsquo;s guarantee.</p>
 
 <h3>What a CentiColon counts</h3>

@@ -1,0 +1,1610 @@
+{
+ "from": "v56.11.7.1",
+ "host": "forge-tillandsias-org",
+ "judgement": [
+  {
+   "candidates": [],
+   "level": "level-2-phone",
+   "n": 10,
+   "quote": "Tillandsias is signed but not yet notarized (Apple Developer enrollment is pending), and macOS tags anything a *browser* downloads with `com.apple.quarantine` — so the .dmg route hits a Gatekeeper block on first launch, while `curl` does not tag at all and the app opens normally.",
+   "target": "README.md#L27-L45",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-2-phone",
+   "n": 16,
+   "quote": "let fallback_file = read_credential_fallback(&format!(\"fallback_{VAULT_SHAMIR_SHARE_V1}\"))",
+   "target": "crates/tillandsias-headless/src/vault_bootstrap.rs#L4070-L4072",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 4,
+   "quote": "`command -v claude codex opencode bash` MUST print four valid paths from inside a freshly built forge container.",
+   "target": "openspec/specs/forge-as-only-runtime/spec.md#L48-L68",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 16,
+   "quote": "You never need to configure git remotes, tokens, SSH keys, proxy settings, or CA certs.",
+   "target": "images/default/lib-common.sh#L5143-L5172",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 28,
+   "quote": "it verifies a Sigstore attestation per bottle",
+   "target": "images/default/lib-common.sh#L5244-L5249",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 37,
+   "quote": "typed forge launcher must mount the single runtime CA input",
+   "target": "crates/tillandsias-headless/src/main.rs#L26127-L26127",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 39,
+   "quote": "HTTPS interception is deliberately exceptional: the proxy bumps only the exact GitHub release-asset CDN hostname and splices all other TLS traffic end to end.",
+   "target": "openspec/specs/proxy-container/spec.md#L8-L14",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 40,
+   "quote": "ssl_bump peek ssl_bump_step1 ssl_bump bump github_release_assets ssl_bump splice all",
+   "target": "images/proxy/squid.conf#L133-L139",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 41,
+   "quote": "the HTTPS response SHALL NOT be cached (tunneled traffic is opaque to squid)",
+   "target": "openspec/specs/proxy-container/spec.md#L44-L49",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 57,
+   "quote": "The NPU is not merely undetected in the guest, it is STRUCTURALLY invisible:",
+   "target": "scripts/windows-host-capability-probe.sh#L12-L14",
+   "was": "",
+   "why": "path-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 80,
+   "quote": "http://vault:8200",
+   "target": "images/default/lib-common.sh#L5170-L5170",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 87,
+   "quote": "(this project has no plan expert — expected off-tillandsias)",
+   "target": "images/default/lib-common.sh#L5161-L5161",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 88,
+   "quote": "ensure_forge_experts >>/tmp/forge-lifecycle.log 2>&1 || true",
+   "target": "images/default/lib-common.sh#L1693-L1699",
+   "was": "",
+   "why": "quote-ambiguous:2"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 90,
+   "quote": "Local Experts mode (the",
+   "target": "images/default/lib-common.sh#L5180-L5180",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 91,
+   "quote": "\"model\": \"tillandsias-experts/all\",",
+   "target": "images/default/config-overlay/opencode/config.json#L18-L30",
+   "was": "",
+   "why": "quote-ambiguous:2"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 111,
+   "quote": "INTEGRATION STATUS (2026-08-16 freshness audit, 774-cfw8): NO consumer",
+   "target": "scripts/install-chromium.sh#L10-L16",
+   "was": "",
+   "why": "path-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 118,
+   "quote": "The shell side IS invocation-scoped: continuations are folded first, and the flag must appear on the same logical line as the create verb.",
+   "target": "scripts/check-enclave-network-internal.sh#L113-L135",
+   "was": "",
+   "why": "path-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 121,
+   "quote": "podman network create --driver bridge --internal --subnet \"10.0.42.0/24\" \"$ENCLAVE_NET\"",
+   "target": "scripts/diagnose-proxy.sh#L94-L97",
+   "was": "",
+   "why": "path-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 126,
+   "quote": "Inside the VM there is no OS keychain, so these files are the only durable",
+   "target": "crates/tillandsias-headless/src/vault_bootstrap.rs#L3145-L3145",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 127,
+   "quote": "using fallback file (expected in VM guest and headless environments)",
+   "target": "crates/tillandsias-headless/src/vault_bootstrap.rs#L5351-L5351",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-3-power",
+   "n": 150,
+   "quote": "\\`relaunch-regresses\\` means the running binary has MORE than the checkout and a relaunch would REMOVE capability.",
+   "target": "images/default/lib-common.sh#L5159-L5168",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-4-security",
+   "n": 1,
+   "quote": "Podman is the only host dependency on Linux (auto-detected). macOS and Windows provision a lightweight Fedora-based utility VM; no host Podman required.",
+   "target": "README.md#L52-L53",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-4-security",
+   "n": 8,
+   "quote": "Advisory — no caller gates on it.",
+   "target": "scripts/scan-litmus-false-pass.sh#L8-L48",
+   "was": "",
+   "why": "path-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-4-security",
+   "n": 9,
+   "quote": "ssl_bump peek ssl_bump_step1 ssl_bump bump github_release_assets ssl_bump splice all",
+   "target": "images/proxy/squid.conf#L122-L139",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-4-security",
+   "n": 10,
+   "quote": "verification MUST remain enabled. Never add DONT_VERIFY_PEER or DONT_VERIFY_DOMAIN: doing so would hide an origin MITM behind a proxy-issued certificate that enclave clients trust.",
+   "target": "images/proxy/squid.conf#L88-L97",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-4-security",
+   "n": 11,
+   "quote": "Two hosts were found with a world-readable CA private key days after the packet closed",
+   "target": "scripts/clamp-ca-material.sh#L26-L54",
+   "was": "",
+   "why": "path-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-4-security",
+   "n": 23,
+   "quote": "\"$SCRIPT_DIR/clear-vault-host-credentials.sh\" 2>&1 | tee \"$LOG_DIR/02-clear-credentials.log\" || true",
+   "target": "scripts/e2e-step2-linux.sh#L15-L38",
+   "was": "",
+   "why": "path-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-4-security",
+   "n": 38,
+   "quote": "- **AND** all other domains SHALL be denied with HTTP 403",
+   "target": "openspec/specs/proxy-container/spec.md#L109-L109",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-4-security",
+   "n": 75,
+   "quote": "say \"SHA256SUMS not available; skipping checksum verification.\"",
+   "target": "scripts/install.sh#L264",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-4-security",
+   "n": 83,
+   "quote": "using fallback file (expected in VM guest and headless environments)",
+   "target": "crates/tillandsias-headless/src/vault_bootstrap.rs#L5351",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-4-security",
+   "n": 84,
+   "quote": "BOTH writes are always ATTEMPTED — a token failure must never skip the share, because the share is the half that arms the wipe.",
+   "target": "crates/tillandsias-headless/src/vault_bootstrap.rs#L3167-L3168",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-4-security",
+   "n": 85,
+   "quote": "The FALLBACK half of has_shamir_share_in_keyring: the whole predicate inside",
+   "target": "crates/tillandsias-headless/src/vault_bootstrap.rs#L3329-L3330",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-4-security",
+   "n": 96,
+   "quote": "fn build_proxy_run_args(certs_dir: &Path, image: &str) -> Vec<String> {",
+   "target": "crates/tillandsias-headless/src/main.rs#L4544",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-4-security",
+   "n": 98,
+   "quote": "if arg == \"--privileged\" || arg.starts_with(\"--privileged=\") || flag_value(arg, next, \"--userns\").is_some_and(|value| value != \"keep-id\") || flag_value(arg, next, \"--cap-add\").is_some_and(|value| value == \"ALL\")",
+   "target": "crates/tillandsias-podman/src/policy.rs#L189-L193",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-4-security",
+   "n": 121,
+   "quote": "1118-fqfk: the unseal key is handed to the vault container as a file on",
+   "target": "crates/tillandsias-headless/src/vault_bootstrap.rs#L4149-L4153",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-5-phd",
+   "n": 27,
+   "quote": "check_weight() { case \"$1\" in spec-cheatsheet-binding) echo 100 ;; spec-code-drift) echo 120 ;; spec-trace-coverage) echo 90 ;; version-monotonicity) echo 40 ;;",
+   "target": "scripts/local-ci.sh#L430-L435",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-5-phd",
+   "n": 28,
+   "quote": "\"total_cc\": 990, \"earned_cc\": 890,",
+   "target": "docs/convergence/centicolon-dashboard.json#L75-L76",
+   "was": "",
+   "why": "path-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-5-phd",
+   "n": 29,
+   "quote": "files: - crates/tillandsias-litmus/src/convergence/mod.rs - crates/tillandsias-litmus/src/convergence/centicolon.rs",
+   "target": "methodology/litmus-framework.yaml#L88-L96",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-5-phd",
+   "n": 47,
+   "quote": "A run under the obligation's OWN spec binds that spec's bytes",
+   "target": "scripts/lua/centicolon-grade-observed.lua#L36-L105",
+   "was": "",
+   "why": "quote-gone"
+  },
+  {
+   "candidates": [],
+   "level": "level-5-phd",
+   "n": 49,
+   "quote": "",
+   "target": "scripts/lua/centicolon-grade-static.lua#L180-L201",
+   "was": "local out_obs = A() for _, o in ipairs(ext.obligations or {}) do local cands = refs[o.req_id] or {}",
+   "why": "unquoted-text-changed"
+  },
+  {
+   "file": "scripts/big_graph.py",
+   "held_at": "v56.11.7.1",
+   "target": "scripts/e2e-step2-linux.sh#L30-L38",
+   "was": "# BEST-EFFORT, like its Windows sibling: a credential that is absent is the # desired end state, and a failure is reported rather than fatal, because a # purge ",
+   "why": "path-gone"
+  },
+  {
+   "file": "scripts/big_graph.py",
+   "held_at": "v56.11.7.1",
+   "target": "scripts/install-chromium.sh#L10-L16",
+   "was": "# INTEGRATION STATUS (2026-08-16 freshness audit, 774-cfw8): NO consumer # exists today. The claims this header used to carry — \"sourced by # scripts/install.sh",
+   "why": "path-gone"
+  },
+  {
+   "file": "scripts/big_graph.py",
+   "held_at": "v56.11.7.1",
+   "target": "plan/index.yaml#L51819",
+   "was": "kind: bug",
+   "why": "block-ambiguous:279"
+  },
+  {
+   "file": "scripts/big_graph.py",
+   "held_at": "v56.11.7.1",
+   "target": "plan/index.yaml#L31158",
+   "was": "priority: p3",
+   "why": "block-ambiguous:75"
+  },
+  {
+   "file": "scripts/big_graph.py",
+   "held_at": "v56.11.7.1",
+   "target": "scripts/check-enclave-network-internal.sh#L113-L181",
+   "was": "# 2. On the Rust side it still matches per FILE, not per invocation, because # the flag is a vector element assembled far from the verb and grep cannot # see th",
+   "why": "path-gone"
+  },
+  {
+   "file": "scripts/big_graph.py",
+   "held_at": "v56.11.7.1",
+   "target": "images/proxy/squid.conf#L70-L78",
+   "was": "# SAFE PRECISELY BECAUSE OF THAT HEADER MEASUREMENT: `3129` appears in no # consumer, nothing publishes this port, and no build passes it — so narrowing # the b",
+   "why": "unquoted-text-changed"
+  },
+  {
+   "file": "scripts/big_graph.py",
+   "held_at": "v56.11.7.1",
+   "target": "plan/index.yaml#L51819",
+   "was": "kind: bug",
+   "why": "block-ambiguous:279"
+  },
+  {
+   "file": "scripts/big_graph.py",
+   "held_at": "v56.11.7.1",
+   "target": "crates/tillandsias-headless/src/main.rs#L4159-L4224",
+   "was": "/// `podman system reset --force` ONCE and return `Ok(true)` so the caller /// can retry the build exactly once. Returns `Ok(false)` when the error is /// not o",
+   "why": "unquoted-text-changed"
+  },
+  {
+   "file": "scripts/big_graph.py",
+   "held_at": "v56.11.7.1",
+   "target": "images/proxy/squid.conf#L70-L78",
+   "was": "# SAFE PRECISELY BECAUSE OF THAT HEADER MEASUREMENT: `3129` appears in no # consumer, nothing publishes this port, and no build passes it — so narrowing # the b",
+   "why": "unquoted-text-changed"
+  },
+  {
+   "file": "scripts/big_graph.py",
+   "held_at": "v56.11.7.1",
+   "target": "scripts/e2e-step2-linux.sh#L30-L38",
+   "was": "# BEST-EFFORT, like its Windows sibling: a credential that is absent is the # desired end state, and a failure is reported rather than fatal, because a # purge ",
+   "why": "path-gone"
+  },
+  {
+   "file": "scripts/big_graph.py",
+   "held_at": "v56.11.7.1",
+   "target": "plan/index.yaml#L31158",
+   "was": "priority: p3",
+   "why": "block-ambiguous:75"
+  },
+  {
+   "file": "scripts/build-matrix.py",
+   "held_at": "v56.11.7.1",
+   "target": "scripts/lua/centicolon-grade-observed.lua#L36-L105",
+   "was": "end local function observe(arg)",
+   "why": "unquoted-text-changed"
+  },
+  {
+   "file": "scripts/build-matrix.py",
+   "held_at": "v56.11.7.1",
+   "target": "scripts/lua/check-centicolon-ratchet.lua#L4-L138",
+   "was": "-- check-centicolon-ratchet.lua — the advisory CentiColon R line, ported from -- check-centicolon-ratchet.sh without changing its protocol stdout or status. -- ",
+   "why": "unquoted-text-changed"
+  }
+ ],
+ "kind": "run",
+ "learned": [],
+ "moved": [
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L5391-L5391",
+   "how": "block",
+   "n": 15,
+   "to": "crates/tillandsias-headless/src/main.rs#L6052-L6052",
+   "where": "level-1-five"
+  },
+  {
+   "from": "plan/index.yaml#L26013-L26013",
+   "how": "block",
+   "n": 18,
+   "to": "plan/index.yaml#L26139-L26139",
+   "where": "level-1-five"
+  },
+  {
+   "from": "build.sh#L3468-L3470",
+   "how": "block",
+   "n": 23,
+   "to": "build.sh#L4582-L4584",
+   "where": "level-1-five"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L5565-L5565",
+   "how": "block",
+   "n": 25,
+   "to": "crates/tillandsias-headless/src/main.rs#L6257-L6257",
+   "where": "level-1-five"
+  },
+  {
+   "from": "build.sh#L3106-L3106",
+   "how": "block",
+   "n": 23,
+   "to": "build.sh#L4579-L4579",
+   "where": "level-2-phone"
+  },
+  {
+   "from": "scripts/build-macos-tray.sh#L267-L290",
+   "how": "quote",
+   "n": 24,
+   "to": "scripts/build-macos-tray.sh#L277-L300",
+   "where": "level-2-phone"
+  },
+  {
+   "from": ".github/workflows/release.yml#L800-L800",
+   "how": "block",
+   "n": 26,
+   "to": ".github/workflows/release.yml#L925-L925",
+   "where": "level-2-phone"
+  },
+  {
+   "from": ".github/workflows/release.yml#L789-L789",
+   "how": "block",
+   "n": 27,
+   "to": ".github/workflows/release.yml#L914-L914",
+   "where": "level-2-phone"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L167-L167",
+   "how": "block",
+   "n": 34,
+   "to": "crates/tillandsias-headless/src/main.rs#L306-L306",
+   "where": "level-2-phone"
+  },
+  {
+   "from": "scripts/install.sh#L359-L359",
+   "how": "block",
+   "n": 36,
+   "to": "scripts/install.sh#L378-L378",
+   "where": "level-2-phone"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L11554-L11570",
+   "how": "block",
+   "n": 39,
+   "to": "crates/tillandsias-headless/src/main.rs#L14732-L14748",
+   "where": "level-2-phone"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L25931-L25931",
+   "how": "block",
+   "n": 5,
+   "to": "crates/tillandsias-headless/src/main.rs#L32214-L32214",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L1830-L1830",
+   "how": "block",
+   "n": 10,
+   "to": "crates/tillandsias-headless/src/main.rs#L2343-L2343",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L27667-L27667",
+   "how": "block",
+   "n": 11,
+   "to": "plan/index.yaml#L27793-L27793",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L26930-L26930",
+   "how": "block",
+   "n": 12,
+   "to": "plan/index.yaml#L27056-L27056",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L37615-L37615",
+   "how": "block",
+   "n": 13,
+   "to": "plan/index.yaml#L37741-L37741",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/litmus-tests/unbound-grandfathered.txt#L1-L25",
+   "how": "quote",
+   "n": 14,
+   "to": "openspec/litmus-tests/unbound-grandfathered.txt#L9-L9",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L18710-L18710",
+   "how": "block",
+   "n": 21,
+   "to": "crates/tillandsias-headless/src/main.rs#L23536-L23536",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L19283-L19283",
+   "how": "block",
+   "n": 22,
+   "to": "crates/tillandsias-headless/src/main.rs#L24404-L24404",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/default/lib-common.sh#L4816-L4816",
+   "how": "block",
+   "n": 24,
+   "to": "images/default/lib-common.sh#L5607-L5607",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L8207-L8207",
+   "how": "block",
+   "n": 26,
+   "to": "plan/index.yaml#L8333-L8333",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L12407-L12407",
+   "how": "block",
+   "n": 27,
+   "to": "plan/index.yaml#L12533-L12533",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L18749-L18749",
+   "how": "block",
+   "n": 30,
+   "to": "crates/tillandsias-headless/src/main.rs#L23579-L23579",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L3764-L3767",
+   "how": "block",
+   "n": 31,
+   "to": "crates/tillandsias-headless/src/main.rs#L4794-L4797",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L11829-L11829",
+   "how": "block",
+   "n": 33,
+   "to": "crates/tillandsias-headless/src/main.rs#L15046-L15046",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L2140-L2140",
+   "how": "block",
+   "n": 34,
+   "to": "crates/tillandsias-headless/src/main.rs#L2679-L2679",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/transparent-https-caching/spec.md#L57-L62",
+   "how": "quote",
+   "n": 36,
+   "to": "openspec/specs/transparent-https-caching/spec.md#L65-L70",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/proxy-container/spec.md#L157-L157",
+   "how": "block",
+   "n": 38,
+   "to": "openspec/specs/proxy-container/spec.md#L223-L223",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/default/lib-common.sh#L2283-L2315",
+   "how": "block",
+   "n": 42,
+   "to": "images/default/lib-common.sh#L2655-L2687",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/proxy/squid.conf#L151-L156",
+   "how": "block",
+   "n": 43,
+   "to": "images/proxy/squid.conf#L160-L165",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L7533-L7576",
+   "how": "block",
+   "n": 44,
+   "to": "plan/index.yaml#L7659-L7702",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L18338-L18338",
+   "how": "block",
+   "n": 46,
+   "to": "crates/tillandsias-headless/src/main.rs#L22910-L22910",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/accel_probe.rs#L4553-L4553",
+   "how": "block",
+   "n": 49,
+   "to": "crates/tillandsias-headless/src/accel_probe.rs#L4925-L4925",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/inference/entrypoint.sh#L954-L957",
+   "how": "block",
+   "n": 51,
+   "to": "images/inference/entrypoint.sh#L959-L962",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/inference-container/spec.md#L154-L159",
+   "how": "block",
+   "n": 52,
+   "to": "openspec/specs/inference-container/spec.md#L166-L171",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L6939-L6939",
+   "how": "block",
+   "n": 54,
+   "to": "crates/tillandsias-headless/src/main.rs#L9154-L9154",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L5886-L5886",
+   "how": "block",
+   "n": 55,
+   "to": "crates/tillandsias-headless/src/main.rs#L7914-L7914",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/inference-container/spec.md#L186-L193",
+   "how": "block",
+   "n": 56,
+   "to": "openspec/specs/inference-container/spec.md#L198-L205",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/inference/Containerfile#L149-L158",
+   "how": "quote",
+   "n": 58,
+   "to": "images/inference/Containerfile#L187-L196",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L9263-L9263",
+   "how": "block",
+   "n": 59,
+   "to": "plan/index.yaml#L9389-L9389",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L9419-L9419",
+   "how": "block",
+   "n": 60,
+   "to": "plan/index.yaml#L9545-L9545",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/git-mirror-service/spec.md#L470-L476",
+   "how": "block",
+   "n": 61,
+   "to": "openspec/specs/git-mirror-service/spec.md#L513-L519",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/git/pre-receive-hook.sh#L783-L783",
+   "how": "block",
+   "n": 63,
+   "to": "images/git/pre-receive-hook.sh#L788-L788",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/git/entrypoint.sh#L504-L504",
+   "how": "block",
+   "n": 69,
+   "to": "images/git/entrypoint.sh#L635-L635",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L14008-L14008",
+   "how": "block",
+   "n": 70,
+   "to": "crates/tillandsias-headless/src/main.rs#L17794-L17794",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L20538-L20538",
+   "how": "block",
+   "n": 72,
+   "to": "plan/index.yaml#L20664-L20664",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L19344-L19344",
+   "how": "block",
+   "n": 76,
+   "to": "crates/tillandsias-headless/src/main.rs#L24492-L24492",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/tillandsias-vault/spec.md#L359-L364",
+   "how": "block",
+   "n": 77,
+   "to": "openspec/specs/tillandsias-vault/spec.md#L375-L380",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/tillandsias-vault/spec.md#L263-L267",
+   "how": "block",
+   "n": 82,
+   "to": "openspec/specs/tillandsias-vault/spec.md#L279-L283",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/default/config-overlay/opencode/config.json#L66-L87",
+   "how": "block",
+   "n": 84,
+   "to": "images/default/config-overlay/opencode/config.json#L195-L216",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/default/config-overlay/mcp/forge-plan.sh#L1367",
+   "how": "block",
+   "n": 86,
+   "to": "images/default/config-overlay/mcp/forge-plan.sh#L1654",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L6796-L6873",
+   "how": "block",
+   "n": 92,
+   "to": "plan/index.yaml#L6922-L6999",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/local_web_preview.rs#L1194-L1200",
+   "how": "block",
+   "n": 96,
+   "to": "crates/tillandsias-headless/src/local_web_preview.rs#L1206-L1212",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/proxy/squid.conf#L183-L188",
+   "how": "block",
+   "n": 97,
+   "to": "images/proxy/squid.conf#L192-L197",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L44421-L44421",
+   "how": "block",
+   "n": 98,
+   "to": "plan/index.yaml#L44547-L44547",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L8662-L8662",
+   "how": "block",
+   "n": 99,
+   "to": "crates/tillandsias-headless/src/main.rs#L11348-L11348",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L42106-L42106",
+   "how": "block",
+   "n": 100,
+   "to": "plan/index.yaml#L42232-L42232",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L11183-L11185",
+   "how": "block",
+   "n": 101,
+   "to": "crates/tillandsias-headless/src/main.rs#L14329-L14331",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L33257-L33259",
+   "how": "block",
+   "n": 102,
+   "to": "crates/tillandsias-headless/src/main.rs#L40960-L40962",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/litmus-tests/unbound-grandfathered.txt#L21-L21",
+   "how": "block",
+   "n": 104,
+   "to": "openspec/litmus-tests/unbound-grandfathered.txt#L19-L19",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/chromium/Containerfile.core#L36-L37",
+   "how": "block",
+   "n": 105,
+   "to": "images/chromium/Containerfile.core#L44-L45",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/chromium/Containerfile.framework#L27-L47",
+   "how": "block",
+   "n": 106,
+   "to": "images/chromium/Containerfile.framework#L32-L52",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L16935-L16935",
+   "how": "block",
+   "n": 107,
+   "to": "crates/tillandsias-headless/src/main.rs#L21067-L21067",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L16759-L16761",
+   "how": "block",
+   "n": 108,
+   "to": "crates/tillandsias-headless/src/main.rs#L20891-L20893",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-browser-mcp/src/server.rs#L845-L849",
+   "how": "block",
+   "n": 110,
+   "to": "crates/tillandsias-browser-mcp/src/server.rs#L872-L876",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L22074-L22074",
+   "how": "block",
+   "n": 112,
+   "to": "plan/index.yaml#L22200-L22200",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L7862-L7862",
+   "how": "block",
+   "n": 116,
+   "to": "crates/tillandsias-headless/src/main.rs#L10495-L10495",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/forge-as-only-runtime/spec.md#L114-L115",
+   "how": "block",
+   "n": 122,
+   "to": "openspec/specs/forge-as-only-runtime/spec.md#L125-L126",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L19197-L19197",
+   "how": "block",
+   "n": 123,
+   "to": "crates/tillandsias-headless/src/main.rs#L24313-L24313",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L8399-L8399",
+   "how": "block",
+   "n": 125,
+   "to": "crates/tillandsias-headless/src/main.rs#L11022-L11022",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L11476-L11478",
+   "how": "block",
+   "n": 128,
+   "to": "crates/tillandsias-headless/src/main.rs#L14654-L14656",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L35373-L35373",
+   "how": "block",
+   "n": 129,
+   "to": "crates/tillandsias-headless/src/main.rs#L43659-L43659",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/git-mirror-service/spec.md#L344-L363",
+   "how": "block",
+   "n": 130,
+   "to": "openspec/specs/git-mirror-service/spec.md#L387-L406",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-vm-layer/src/vz.rs#L3316-L3316",
+   "how": "block",
+   "n": 131,
+   "to": "crates/tillandsias-vm-layer/src/vz.rs#L4123-L4123",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-vm-layer/src/vz.rs#L1187-L1187",
+   "how": "block",
+   "n": 132,
+   "to": "crates/tillandsias-vm-layer/src/vz.rs#L1814-L1814",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L27804-L27804",
+   "how": "block",
+   "n": 133,
+   "to": "plan/index.yaml#L27930-L27930",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L27838-L27838",
+   "how": "block",
+   "n": 136,
+   "to": "plan/index.yaml#L27964-L27964",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L26924-L26924",
+   "how": "block",
+   "n": 137,
+   "to": "plan/index.yaml#L27050-L27050",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L37937-L37937",
+   "how": "block",
+   "n": 138,
+   "to": "plan/index.yaml#L38063-L38063",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L10197-L10197",
+   "how": "block",
+   "n": 140,
+   "to": "crates/tillandsias-headless/src/main.rs#L13269-L13269",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L10358-L10358",
+   "how": "block",
+   "n": 141,
+   "to": "crates/tillandsias-headless/src/main.rs#L13430-L13430",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L16185-L16185",
+   "how": "block",
+   "n": 143,
+   "to": "plan/index.yaml#L16311-L16311",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L12320-L12320",
+   "how": "block",
+   "n": 145,
+   "to": "plan/index.yaml#L12446-L12446",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L18384-L18385",
+   "how": "block",
+   "n": 146,
+   "to": "crates/tillandsias-headless/src/main.rs#L23143-L23144",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L30798-L30798",
+   "how": "block",
+   "n": 147,
+   "to": "crates/tillandsias-headless/src/main.rs#L37931-L37931",
+   "where": "level-3-power"
+  },
+  {
+   "from": "build.sh#L3581-L3581",
+   "how": "block",
+   "n": 148,
+   "to": "build.sh#L5124-L5124",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L19209-L19220",
+   "how": "block",
+   "n": 149,
+   "to": "crates/tillandsias-headless/src/main.rs#L24325-L24336",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/default/config-overlay/mcp/project-info.sh#L789-L789",
+   "how": "block",
+   "n": 151,
+   "to": "images/default/config-overlay/mcp/project-info.sh#L822-L822",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L11639-L11649",
+   "how": "block",
+   "n": 156,
+   "to": "crates/tillandsias-headless/src/main.rs#L14856-L14866",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L6823-L6826",
+   "how": "block",
+   "n": 159,
+   "to": "crates/tillandsias-headless/src/main.rs#L9038-L9041",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/local_web_preview.rs#L1020-L1027",
+   "how": "block",
+   "n": 160,
+   "to": "crates/tillandsias-headless/src/local_web_preview.rs#L1032-L1039",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/local_web_preview.rs#L2293-L2295",
+   "how": "block",
+   "n": 161,
+   "to": "crates/tillandsias-headless/src/local_web_preview.rs#L2524-L2526",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/local_web_preview.rs#L3204-L3211",
+   "how": "block",
+   "n": 164,
+   "to": "crates/tillandsias-headless/src/local_web_preview.rs#L3534-L3541",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-browser-mcp/src/server.rs#L769-L769",
+   "how": "block",
+   "n": 165,
+   "to": "crates/tillandsias-browser-mcp/src/server.rs#L796-L796",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-browser-mcp/src/server.rs#L976-L980",
+   "how": "block",
+   "n": 167,
+   "to": "crates/tillandsias-browser-mcp/src/server.rs#L1016-L1020",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-podman/src/container_spec.rs#L478-L479",
+   "how": "block",
+   "n": 6,
+   "to": "crates/tillandsias-podman/src/container_spec.rs#L526-L527",
+   "where": "level-4-security"
+  },
+  {
+   "from": "openspec/specs/proxy-container/spec.md#L63-L74",
+   "how": "quote",
+   "n": 12,
+   "to": "openspec/specs/proxy-container/spec.md#L127-L138",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L4266-L4269",
+   "how": "block",
+   "n": 13,
+   "to": "crates/tillandsias-headless/src/main.rs#L6326-L6329",
+   "where": "level-4-security"
+  },
+  {
+   "from": ".github/workflows/release.yml#L376-L376",
+   "how": "block",
+   "n": 19,
+   "to": ".github/workflows/release.yml#L449-L449",
+   "where": "level-4-security"
+  },
+  {
+   "from": "plan/index.yaml#L12318-L12318",
+   "how": "block",
+   "n": 21,
+   "to": "plan/index.yaml#L12444-L12444",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-browser-mcp/src/server.rs#L976-L980",
+   "how": "block",
+   "n": 24,
+   "to": "crates/tillandsias-browser-mcp/src/server.rs#L1016-L1020",
+   "where": "level-4-security"
+  },
+  {
+   "from": "images/proxy/squid.conf#L70-L78",
+   "how": "quote",
+   "n": 31,
+   "to": "images/proxy/squid.conf#L85-L93",
+   "where": "level-4-security"
+  },
+  {
+   "from": "images/proxy/squid.conf#L146-L149",
+   "how": "block",
+   "n": 32,
+   "to": "images/proxy/squid.conf#L155-L158",
+   "where": "level-4-security"
+  },
+  {
+   "from": "openspec/specs/proxy-container/spec.md#L114-L114",
+   "how": "block",
+   "n": 33,
+   "to": "openspec/specs/proxy-container/spec.md#L180-L180",
+   "where": "level-4-security"
+  },
+  {
+   "from": "images/proxy/squid.conf#L39-L44",
+   "how": "block",
+   "n": 35,
+   "to": "images/proxy/squid.conf#L54-L59",
+   "where": "level-4-security"
+  },
+  {
+   "from": "images/proxy/squid.conf#L148-L153",
+   "how": "block",
+   "n": 37,
+   "to": "images/proxy/squid.conf#L157-L162",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L4151-L4153",
+   "how": "block",
+   "n": 39,
+   "to": "crates/tillandsias-headless/src/main.rs#L6060-L6062",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L4171-L4173",
+   "how": "block",
+   "n": 40,
+   "to": "crates/tillandsias-headless/src/main.rs#L6080-L6082",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L4355-L4357",
+   "how": "quote",
+   "n": 41,
+   "to": "crates/tillandsias-headless/src/main.rs#L6424-L6426",
+   "where": "level-4-security"
+  },
+  {
+   "from": "plan/index.yaml#L26013-L26013",
+   "how": "block",
+   "n": 45,
+   "to": "plan/index.yaml#L26139-L26139",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L14008-L14010",
+   "how": "block",
+   "n": 46,
+   "to": "crates/tillandsias-headless/src/main.rs#L17794-L17796",
+   "where": "level-4-security"
+  },
+  {
+   "from": "images/git/entrypoint.sh#L524-L525",
+   "how": "block",
+   "n": 47,
+   "to": "images/git/entrypoint.sh#L655-L656",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/vault_bootstrap.rs#L4543",
+   "how": "block",
+   "n": 50,
+   "to": "crates/tillandsias-headless/src/vault_bootstrap.rs#L4757",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/vault_bootstrap.rs#L4642",
+   "how": "block",
+   "n": 52,
+   "to": "crates/tillandsias-headless/src/vault_bootstrap.rs#L4856",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/vault_bootstrap.rs#L5043-L5046",
+   "how": "block",
+   "n": 53,
+   "to": "crates/tillandsias-headless/src/vault_bootstrap.rs#L5314-L5317",
+   "where": "level-4-security"
+  },
+  {
+   "from": "plan/index.yaml#L14455-L14455",
+   "how": "block",
+   "n": 54,
+   "to": "plan/index.yaml#L14581-L14581",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-podman/src/container_spec.rs#L478-L479",
+   "how": "block",
+   "n": 55,
+   "to": "crates/tillandsias-podman/src/container_spec.rs#L526-L527",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L15845",
+   "how": "block",
+   "n": 56,
+   "to": "crates/tillandsias-headless/src/main.rs#L19711",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L15673",
+   "how": "block",
+   "n": 57,
+   "to": "crates/tillandsias-headless/src/main.rs#L19519",
+   "where": "level-4-security"
+  },
+  {
+   "from": "build.sh#L6452",
+   "how": "block",
+   "n": 61,
+   "to": "build.sh#L7894",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-podman/src/container_spec.rs#L142-L145",
+   "how": "block",
+   "n": 63,
+   "to": "crates/tillandsias-podman/src/container_spec.rs#L150-L153",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L15250-L15253",
+   "how": "block",
+   "n": 64,
+   "to": "crates/tillandsias-headless/src/main.rs#L19090-L19093",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L15654-L15656",
+   "how": "block",
+   "n": 65,
+   "to": "crates/tillandsias-headless/src/main.rs#L19500-L19502",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-windows-tray/src/wsl_lifecycle.rs#L1986-L1987",
+   "how": "block",
+   "n": 70,
+   "to": "crates/tillandsias-windows-tray/src/wsl_lifecycle.rs#L2456-L2457",
+   "where": "level-4-security"
+  },
+  {
+   "from": ".github/workflows/release.yml#L341-L343",
+   "how": "block",
+   "n": 72,
+   "to": ".github/workflows/release.yml#L414-L416",
+   "where": "level-4-security"
+  },
+  {
+   "from": ".github/workflows/release.yml#L597",
+   "how": "block",
+   "n": 73,
+   "to": ".github/workflows/release.yml#L708",
+   "where": "level-4-security"
+  },
+  {
+   "from": ".github/workflows/release.yml#L912-L913",
+   "how": "block",
+   "n": 74,
+   "to": ".github/workflows/release.yml#L1055-L1056",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L11641-L11641",
+   "how": "block",
+   "n": 81,
+   "to": "crates/tillandsias-headless/src/main.rs#L14858-L14858",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/vault_bootstrap.rs#L4928",
+   "how": "block",
+   "n": 86,
+   "to": "crates/tillandsias-headless/src/vault_bootstrap.rs#L5199",
+   "where": "level-4-security"
+  },
+  {
+   "from": "openspec/specs/tillandsias-vault/spec.md#L140",
+   "how": "block",
+   "n": 87,
+   "to": "openspec/specs/tillandsias-vault/spec.md#L156",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-podman/src/client.rs#L1011-L1013",
+   "how": "block",
+   "n": 90,
+   "to": "crates/tillandsias-podman/src/client.rs#L1045-L1047",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-vm-layer/src/vz.rs#L1437",
+   "how": "block",
+   "n": 93,
+   "to": "crates/tillandsias-vm-layer/src/vz.rs#L2080",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L15210",
+   "how": "block",
+   "n": 95,
+   "to": "crates/tillandsias-headless/src/main.rs#L19050",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L5642",
+   "how": "block",
+   "n": 97,
+   "to": "crates/tillandsias-headless/src/main.rs#L7640",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L4211-L4212",
+   "how": "block",
+   "n": 102,
+   "to": "crates/tillandsias-headless/src/main.rs#L6257-L6258",
+   "where": "level-4-security"
+  },
+  {
+   "from": "openspec/specs/tillandsias-vault/spec.md#L436-L439",
+   "how": "block",
+   "n": 109,
+   "to": "openspec/specs/tillandsias-vault/spec.md#L452-L455",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/vault_bootstrap.rs#L3778-L3782",
+   "how": "block",
+   "n": 110,
+   "to": "crates/tillandsias-headless/src/vault_bootstrap.rs#L4078-L4082",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L11604-L11606",
+   "how": "block",
+   "n": 111,
+   "to": "crates/tillandsias-headless/src/main.rs#L14786-L14788",
+   "where": "level-4-security"
+  },
+  {
+   "from": "images/git/pre-receive-hook.sh#L169-L177",
+   "how": "block",
+   "n": 117,
+   "to": "images/git/pre-receive-hook.sh#L174-L182",
+   "where": "level-4-security"
+  },
+  {
+   "from": "methodology/convergence.yaml#L502-L504",
+   "how": "block",
+   "n": 8,
+   "to": "methodology/convergence.yaml#L522-L524",
+   "where": "level-5-phd"
+  },
+  {
+   "from": "methodology/convergence.yaml#L420-L424",
+   "how": "block",
+   "n": 30,
+   "to": "methodology/convergence.yaml#L440-L444",
+   "where": "level-5-phd"
+  },
+  {
+   "from": "scripts/local-ci.sh#L588-L590",
+   "how": "block",
+   "n": 43,
+   "to": "scripts/local-ci.sh#L571-L573",
+   "where": "level-5-phd"
+  },
+  {
+   "from": "scripts/local-ci.sh#L641-L641",
+   "how": "block",
+   "n": 45,
+   "to": "scripts/local-ci.sh#L624-L624",
+   "where": "level-5-phd"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L19051-L19059",
+   "how": "block",
+   "to": "crates/tillandsias-headless/src/main.rs#L20891-L20899",
+   "where": "scripts/big_graph.py"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L12740-L12756",
+   "how": "block",
+   "to": "crates/tillandsias-headless/src/main.rs#L13953-L13969",
+   "where": "scripts/big_graph.py"
+  },
+  {
+   "from": "crates/tillandsias-vm-layer/src/vz.rs#L1126-L1132",
+   "how": "block",
+   "to": "crates/tillandsias-vm-layer/src/vz.rs#L1237-L1243",
+   "where": "scripts/big_graph.py"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L19051-L19059",
+   "how": "block",
+   "to": "crates/tillandsias-headless/src/main.rs#L20891-L20899",
+   "where": "scripts/big_graph.py"
+  },
+  {
+   "from": "images/git/entrypoint.sh#L502-L509",
+   "how": "block",
+   "to": "images/git/entrypoint.sh#L533-L540",
+   "where": "scripts/big_graph.py"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L12740-L12756",
+   "how": "block",
+   "to": "crates/tillandsias-headless/src/main.rs#L13953-L13969",
+   "where": "scripts/big_graph.py"
+  },
+  {
+   "from": "images/inference/entrypoint.sh#L322-L376",
+   "how": "block",
+   "to": "images/inference/entrypoint.sh#L327-L381",
+   "where": "scripts/big_graph.py"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L18293-L18300",
+   "how": "block",
+   "to": "crates/tillandsias-headless/src/main.rs#L20128-L20135",
+   "where": "scripts/big_graph.py"
+  },
+  {
+   "from": ".github/workflows/release.yml#L593-L610",
+   "how": "block",
+   "to": ".github/workflows/release.yml#L626-L643",
+   "where": "scripts/big_graph.py"
+  },
+  {
+   "from": "scripts/install.sh#L313-L314",
+   "how": "block",
+   "to": "scripts/install.sh#L332-L333",
+   "where": "scripts/big_graph.py"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L12740-L12756",
+   "how": "block",
+   "to": "crates/tillandsias-headless/src/main.rs#L13953-L13969",
+   "where": "scripts/big_graph.py"
+  },
+  {
+   "from": "crates/tillandsias-vm-layer/src/vz.rs#L1126-L1132",
+   "how": "block",
+   "to": "crates/tillandsias-vm-layer/src/vz.rs#L1237-L1243",
+   "where": "scripts/big_graph.py"
+  },
+  {
+   "from": "scripts/local-ci.sh#L629-L637",
+   "how": "block",
+   "to": "scripts/local-ci.sh#L612-L620",
+   "where": "scripts/big_graph.py"
+  }
+ ],
+ "next_run": [
+  "53 item(s) need a person; their levels kept their pins"
+ ],
+ "pins_after": {
+  "level-1-five": "v56.12.17.1",
+  "level-2-phone": "v56.10.20.1",
+  "level-3-power": "v56.10.20.1",
+  "level-4-security": "v56.10.20.1",
+  "level-5-phd": "v56.11.7.1"
+ },
+ "pins_before": {
+  "level-1-five": "v56.11.7.1",
+  "level-2-phone": "v56.10.20.1",
+  "level-3-power": "v56.10.20.1",
+  "level-4-security": "v56.10.20.1",
+  "level-5-phd": "v56.11.7.1"
+ },
+ "pins_moved": [
+  "level-1-five"
+ ],
+ "review_queue": [
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs"
+   ],
+   "excerpt": "The doorman has a secret key. The key",
+   "flag": "RED",
+   "level": "level-1-five"
+  },
+  {
+   "changed": [
+    "plan/index.yaml"
+   ],
+   "excerpt": "Making the folder private before the key goes",
+   "flag": "PATH",
+   "level": "level-1-five"
+  }
+ ],
+ "steps": {
+  "anchors": {
+   "secs": 2.9,
+   "verdict": "ask:anchors:53"
+  },
+  "checked_build": {
+   "secs": 1.2,
+   "verdict": "ok:checked-build"
+  },
+  "fetch": {
+   "secs": 26.9,
+   "verdict": "warning: refs/tags/v56.10.20.1 508c8bbbe06e2080a5f47357f8cc505b6d60667c is not a commit!"
+  },
+  "metrics": {
+   "secs": 3.7,
+   "verdict": "ok:metrics:1312"
+  },
+  "metrics_verify": {
+   "secs": 4.2,
+   "verdict": "ok:metrics-verified:2713"
+  },
+  "snapshot": {
+   "secs": 0.1,
+   "verdict": "snapshot: 191 specs, 223 archived changes at v56.12.17.1"
+  },
+  "snapshot-stack": {
+   "secs": 0.0,
+   "verdict": "snapshot-stack: 1950 nodes, 3176 edges at v56.12.17.1"
+  }
+ },
+ "to": "v56.12.17.1",
+ "ts": "2026-12-23T01:42:16Z"
+}

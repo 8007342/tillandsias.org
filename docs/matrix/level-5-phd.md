@@ -152,7 +152,7 @@ prove that an assertion tests the intended behavior or that a pass belongs to th
 current implementation and every required platform. A pure grader can give the
 same wrong credit on every evaluation.
 
-> RED: CentiColons make declared residuals observable, but the stable release does not yet establish enforced monotonic reduction under a complete evidence contract. The observed grader selects results by test name and test digest, not required platform; its spec-digest check is conditional and it does not match implementation inputs[^47]. Scenario candidates are shared at requirement level[^49].
+> RED: CentiColons make declared residuals observable, but the stable release does not yet establish enforced monotonic reduction under a complete evidence contract. The observed grader keeps the latest result per test digest and platform, and requires the run to name its spec and spec digest, but it does not require any particular platform to have run and does not match implementation inputs[^47]. A test step credits only the scenarios it names, or its requirement when that has a single scenario[^49].
 > PATH: Fix assertion, subject and platform attribution; align the scoring policy; then pilot a durable per-obligation non-regression check before enabling enforcement. Invariant extraction is separate from the current grading loop[^50]. This is the proposed program, not a claim that it has shipped; strict progress remains a separate hypothesis even after these checks exist.
 
 @fig:staircase
@@ -358,8 +358,8 @@ that $c$ does not *already* carry that structure, so probabilistic language appl
 to today's scores is unlicensed. Building the layer that would license it is open
 work, and the repository files it as such.
 
-> RED: The shell scorer now delegates arithmetic to the obligation model[^43], but still supplies weights over CI check names[^27]. A passing check earns its weight at the positive-test bar; it is not runtime observation or bundled evidence. This wiring does not implement the full methodology table of multipliers, evidence credits, caps and penalties[^15]. The committed dashboard remains a historical 890/990 snapshot[^28], not a measurement of this release.
-> PATH: The framework specification still names a separate scoring implementation[^29]. The shipped path centralises the arithmetic; completing and evidencing the richer scoring contract remains distinct work. Lua adds scenario/requirement extraction and recorded positive-test grading, not yet integrated invariant credit or full evidence attribution[^47][^49][^50]. The advisory residual and the weighted CI score are distinct projections, not interchangeable units.
+> RED: The shell scorer now delegates arithmetic to the obligation model[^43], but still supplies weights over CI check names[^27]. A passing check earns its weight at the positive-test bar; it is not runtime observation or bundled evidence. This wiring does not implement the full methodology table of multipliers, evidence credits, caps and penalties[^15]. The dashboard is generated locally and is no longer committed, so no stored score stands for this release[^28].
+> PATH: The framework specification still describes a separate scoring implementation, but only as an unbuilt design[^29]. The shipped path centralises the arithmetic; completing and evidencing the richer scoring contract remains distinct work. Lua adds scenario/requirement extraction and recorded positive-test grading, not yet integrated invariant credit or full evidence attribution[^47][^49][^50]. The advisory residual and the weighted CI score are distinct projections, not interchangeable units.
 
 > RED: The methodology's own complexity constraint — methodology-to-codebase ratio below 0.15, with a red flag at 5000 lines of CI validators[^30] — has no enforcing check that we found, while the script that computes the score dispatches a large shell validator corpus.
 > PATH: The rule names two measurement procedures[^30]; no enforcing implementation was found in the scripts searched.
@@ -442,7 +442,7 @@ The stated progress premise suffices for eventual zero and the cycle bound.
     > Define the refinement operator over a finite artifact snapshot and check idempotence: refine(refine(state)) == refine(state).
 [^6]: Tarski, *A lattice-theoretical fixpoint theorem and its applications*, Pacific J. Math. 5 (1955) — the Knaster–Tarski theorem, generalising Knaster's 1928 powerset case | https://doi.org/10.2140/pjm.1955.5.285
 [^7]: Kleene, *Introduction to Metamathematics* (1952), cited for the iterative least-fixed-point construction | https://archive.org/details/introductiontome00klee
-[^8]: Bar-raise governance — the bar is fixed within a release, rises only by operator decision, and the automation must not self-escalate | methodology/convergence.yaml#L502-L504
+[^8]: Bar-raise governance — the bar is fixed within a release, rises only by operator decision, and the automation must not self-escalate | methodology/convergence.yaml#L522-L524
     > is a one-off scope expansion that The Tlatoāni MUST approve every time. Recurring automation (the meta-orchestration loop) MUST NOT self-escalate the bar.
 [^9]: The staged validation program: the monotonicity property tests and the denominator scope-change check | methodology/math-foundations.yaml#L175-L198
     > - allowed_evidence_transitions_are_monotone - tombstone_and_scope_change_transitions_are_explicitly_non_monotone
@@ -471,13 +471,13 @@ The stated progress premise suffices for eventual zero and the cycle bound.
     > Evidence bundles and CentiColon scores should not be interpreted as probabilities. If probabilistic or belief-function confidence is later added, it must be a separate layer from obligation closure.
 [^25]: Shafer, *A Mathematical Theory of Evidence* (1976), cited as a possible separate confidence layer | https://press.princeton.edu/books/paperback/9780691100425/a-mathematical-theory-of-evidence
 [^26]: Walley, *Statistical Reasoning with Imprecise Probabilities* (1991) | https://doi.org/10.1007/978-1-4899-3472-7
-[^27]: The shell still supplies weights over CI check names | scripts/local-ci.sh#L430-L435
-    > check_weight() { case "$1" in spec-cheatsheet-binding) echo 100 ;; spec-code-drift) echo 120 ;; spec-trace-coverage) echo 90 ;; version-monotonicity) echo 40 ;;
-[^28]: The committed dashboard's earned and total figures | docs/convergence/centicolon-dashboard.json#L75-L76
-    > "total_cc": 990, "earned_cc": 890,
-[^29]: The framework specification names its intended scoring implementation | methodology/litmus-framework.yaml#L88-L96
-    > files: - crates/tillandsias-litmus/src/convergence/mod.rs - crates/tillandsias-litmus/src/convergence/centicolon.rs
-[^30]: The uninstrumented complexity constraint and its 5000-line red flag | methodology/convergence.yaml#L420-L424
+[^27]: The CI check catalog still assigns a weight to each check name | scripts/lua/local-ci-check-catalog.lua#L14-L16
+    > local CATALOG = { { "spec-cheatsheet-binding", 100, "spec:spec-traceability",
+[^28]: The dashboard files are local outputs and are not committed | docs/cheatsheets/centicolon-dashboard.md#L37-L38
+    > (local; not committed
+[^29]: The framework specification marks its scoring implementation as an unbuilt design | methodology/litmus-framework.yaml#L80-L84
+    > files: [] # unbuilt design:
+[^30]: The uninstrumented complexity constraint and its 5000-line red flag | methodology/convergence.yaml#L440-L444
     > ratio_constraint: "methodology_complexity / codebase_complexity < 0.15" anti_pattern: > A validation system that requires more code to understand than the code being validated. Red flag: CI validators exceed 5000 lines or require specialized training to understand.
 [^31]: The three CRDT primitives, and why each field uses the one it does | crates/tillandsias-plan/src/fragments.rs#L28-L39
     > Applying LWW to a LIST would silently discard the loser's entries, which is why events are a set and not a register.
@@ -503,21 +503,22 @@ The stated progress premise suffices for eventual zero and the cycle bound.
     > fn refine_is_monotone_on_the_real_rules((x, y) in comparable_pair()) {
 [^42]: The gate that refuses a missing or duplicated requirement identifier, tombstoned specifications included | scripts/lua/check-requirement-ids.lua#L5-L24
     > TOMBSTONED SPECS ARE CHECKED TOO, deliberately
-[^43]: The shell scorer hands its weights to the model instead of summing them itself | scripts/local-ci.sh#L588-L590
+[^43]: The shell scorer hands its weights to the model instead of summing them itself | scripts/local-ci.sh#L571-L573
     > What LEFT is the arithmetic: earned/denominator/residual are now computed by `tillandsias-plan score-checks`, which runs obligation::centicolon_function over a SpecState.
 [^44]: The ranking function in code names which side of the monotone band a score is on | crates/tillandsias-plan/src/obligation.rs#L675-L708
     > Regime::Broken("denominator scope changed: an obligation was tombstoned")
 
-[^45]: The shell prints non-comparability when the scorer reports a broken regime | scripts/local-ci.sh#L641-L641
+[^45]: The shell prints non-comparability when the scorer reports a broken regime | scripts/local-ci.sh#L624-L624
     > this score is NOT comparable with the previous run
 
 [^46]: Cacheable and observing predicate capabilities | crates/tillandsias-plan/src/lua_predicate.rs#L74-L95
     > Pure: no shell, no clock. Results MAY be cached.
-[^47]: Observed grading: latest test/digest record, conditional spec freshness and raw positive-test residual | scripts/lua/centicolon-grade-observed.lua#L36-L105
-    > A run under the obligation's OWN spec binds that spec's bytes
-[^48]: Advisory regression comparison and local snapshot, advanced even after a loss | scripts/lua/check-centicolon-ratchet.lua#L4-L138
-    > the advisory CentiColon R line, ported from check-centicolon-ratchet.sh without changing its protocol stdout or status.
-[^49]: Static grading assigns requirement-level candidates to each scenario | scripts/lua/centicolon-grade-static.lua#L180-L201
+[^47]: Observed grading: latest record per test digest and platform, mandatory spec freshness and raw positive-test residual | scripts/lua/centicolon-grade-observed.lua#L45-L67
+    > Mandatory provenance is the subject the run names: its spec and that spec's digest. Missing either is unmeasured, never credit;
+[^48]: Advisory regression comparison and local snapshot, which keeps the earlier row of a lost obligation | scripts/lua/check-centicolon-ratchet.lua#L93-L158
+    > The snapshot keeps these instead of the current state, so a loss is reported on every run until it is restored or retired with a record;
+[^49]: Static grading credits a test step only to the scenarios it covers | scripts/lua/centicolon-grade-static.lua#L184-L195
+    > a step credits only the obligations it covers.
 [^50]: Invariants are emitted separately from scenario/requirement obligations | scripts/lua/centicolon-extract.lua#L258-L266
 [^51]: A configured positive-test bar does not witness the whole evidence chain | crates/tillandsias-plan/src/obligation.rs#L640-L646
     > a CI check that passes establishes `PositivelyTested` and says nothing about `RuntimeObserved` or `EvidenceBundled`.

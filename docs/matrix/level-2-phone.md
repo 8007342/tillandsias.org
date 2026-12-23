@@ -8,7 +8,7 @@ The reason a grown-up wants one is narrower than "the cloud, but at home". Softw
 
 ## Is my stuff private, and who could see it?
 
-The people who make Tillandsias operate no servers your copy talks to: no account, no sign-up, no usage tracking, no crash reporting, no identifier attached to you or your machine.[^2] Your logs stay on your own disk where you can read them, and leave only if you send them somewhere yourself. Any login you hand over goes into a secret store on your own machine — the program's own vault, whose key sits in your operating system's keychain, or on some computers in a local file — never on anyone else's server.[^3][^16]
+The people who make Tillandsias operate no servers your copy talks to: no account, no sign-up, no usage tracking, no crash reporting, no identifier attached to you or your machine.[^2] Your logs stay on your own disk where you can read them, and leave only if you send them somewhere yourself. Any login you hand over goes into a secret store on your own machine — the program's own vault, whose key sits in your operating system's keychain, with no copy of it kept in a plain file — never on anyone else's server.[^3][^16]
 
 This does not depend on trusting anyone's intentions: there is no server of theirs to send anything to.[^2] It covers their side only. A service you sign into yourself still sees what you tell it.[^18]
 
@@ -67,29 +67,29 @@ None of these touch the privacy answer above.
     > Traceability, version matching, litmus success, and CRDT metadata convergence are evidence. They are not proof of semantic correctness by themselves.
 [^9]: The project does not claim it will reach zero problems | methodology/math-foundations.yaml#L107-L120
     > The methodology does not currently claim Banach-style contraction. It can report decreasing residuals, but it has not proven a contraction constant over a complete metric space of project states.
-[^10]: The install instructions: a Mac download through a browser is blocked on first launch | README.md#L27-L45
-    > Tillandsias is signed but not yet notarized (Apple Developer enrollment is pending), and macOS tags anything a *browser* downloads with `com.apple.quarantine` — so the .dmg route hits a Gatekeeper block on first launch, while `curl` does not tag at all and the app opens normally.
+[^10]: The macOS installer script: a Mac download through a browser is blocked on first launch | scripts/install-macos.sh#L10-L15
+    > The curl+tar path never tags: com.apple.quarantine is set by the DOWNLOADING application via LaunchServices, and curl/tar are not LaunchServices clients. Browsers, Mail, the .dmg and Archive Utility are — so the attribute appears only when someone fetched the release by hand. On that route the app is ad-hoc signed and not notarized, so Gatekeeper blocks the first launch;
 [^11]: Apple signing and inspection options, and which steps need a paid membership | plan/issues/macos-gatekeeper-signing-options-2026-08-29.md#L39-L48
     > | Developer ID Application certificate | **Yes** — no free-tier equivalent.
 [^12]: An unsigned Windows installer package of this kind cannot be installed | plan/issues/store-msix-submission-blockers-2026-08-31.md#L26-L40
     > **Consequence for the pending signing decision.** The unsigned MSIX (`0x800B0100`, packet 722-w7a2) blocks the **GitHub-release** channel only. It does not block the Store channel at all.
 [^13]: The signing service chosen for the Windows downloads | plan/issues/windows-signing-research-2026-08-16.md#L1-L25
     > **SignPath Foundation is the signing path for the GitHub-release channel.** Packet 722-w7a2 is reshaped, not closed: its deliverable changes from "an Azure Trusted Signing account" to the SignPath Foundation chain, with Azure **Artifact Signing** as the recorded fallback.
-[^16]: Where no keychain is available, the vault's key falls back to a local file | crates/tillandsias-headless/src/vault_bootstrap.rs#L4070-L4072
-    > let fallback_file = read_credential_fallback(&format!("fallback_{VAULT_SHAMIR_SHARE_V1}"))
+[^16]: The vault's key is no longer kept in a plain file; the code that wrote one is gone and only deletes what an older version left | crates/tillandsias-headless/src/vault_bootstrap.rs#L103-L107
+    > Nothing writes or reads them now; these names exist only so the purge can delete what an older build left behind.
 [^17]: Software sources — package repositories and release downloads, reached at your direction | PRIVACY.md#L51-L56
     > **Software sources** — package repositories and release downloads (for example GitHub, Linux distribution mirrors, and language package registries) to fetch the software it runs.
 [^18]: AI providers only if you configure one; language models can run entirely on your own machine | PRIVACY.md#L60-L63
     > **AI providers, only if you configure one.** Tillandsias can run language models entirely on your own machine. If you instead configure a remote provider, the content you send is transmitted to that provider under their terms.
 [^20]: The downloaded system image is cached on the host between runs | openspec/specs/vm-provisioning-lifecycle/spec.md#L48-L51
     > cached at `~/.local/share/tillandsias/rootfs-fedora-44-<sha256>.tar.xz` (on macOS: `~/Library/Application Support/tillandsias/rootfs-…`; on Windows: `%LOCALAPPDATA%\tillandsias\rootfs-…`).
-[^23]: The test verdict: a failure not already on the known-failing list is refused as new | build.sh#L3106-L3106
+[^23]: The test verdict: a failure not already on the known-failing list is refused as new | build.sh#L4579-L4579
     > THE VERDICT IS A RATCHET, NOT CARGO'S EXIT CODE.
-[^24]: The Mac build inspects and seals the app when given Apple's credentials | scripts/build-macos-tray.sh#L267-L290
+[^24]: The Mac build inspects and seals the app when given Apple's credentials | scripts/build-macos-tray.sh#L277-L300
     > say "notarize: submitting (this waits for Apple's verdict)"
-[^26]: That installer package is left out of a release when it is unsigned | .github/workflows/release.yml#L800-L800
+[^26]: That installer package is left out of a release when it is unsigned | .github/workflows/release.yml#L925-L925
     > ::warning::withholding unsigned MSIX from release assets: $($_.Name) (uninstallable without a signature; set TILLANDSIAS_SIGNING_ACCOUNT to publish it)
-[^27]: The other Windows downloads are published unsigned | .github/workflows/release.yml#L789-L789
+[^27]: The other Windows downloads are published unsigned | .github/workflows/release.yml#L914-L914
     > ::warning::TILLANDSIAS_SIGNING_ACCOUNT is unset — publishing UNSIGNED Windows artifacts (plan packet 722-w7a2)
 [^30]: Uninstalling removes the cached image, except on macOS where it is preserved unless you ask for a full wipe | scripts/uninstall.sh#L238-L238
     > Preserving the VM image in $DATA_DIR (use --wipe to remove it).
@@ -102,17 +102,17 @@ None of these touch the privacy answer above.
 [^33]: The GitHub login is read by the publishing service and never enters a workspace | openspec/specs/git-mirror-service/spec.md#L15-L16
     > The git service reads the GitHub token from Vault at
     > push time via Vault CLI; the token never crosses into a forge container.
-[^34]: The version shown is the one written into the program when it was built | crates/tillandsias-headless/src/main.rs#L167-L167
+[^34]: The version shown is the one written into the program when it was built | crates/tillandsias-headless/src/main.rs#L306-L306
     > pub(crate) const VERSION: &str = include_str!("../../../VERSION");
 [^35]: The open problem: the Linux program records no build commit | plan/index.d/20260914t185710z-1188-mm9y-installed-launcher-has-no-provenance-lenovinha.yaml#L27-L43
     > the Linux launcher has no build.rs reading it.
-[^36]: The Linux installer runs the reset, quietly, into a setup log | scripts/install.sh#L359-L359
+[^36]: The Linux installer runs the reset, quietly, into a setup log | scripts/install.sh#L378-L378
     > "$INSTALL_PATH" --reset-state </dev/null >"$SETUP_LOG" 2>&1
 [^37]: The Mac installer runs only the gentle reset, which keeps the VM, the secret store, the sign-ins and the downloads | scripts/install-macos.sh#L286-L288
     > It is the SOFT reset, always (host-state-lifecycle): it keeps the VM, the
 [^38]: The Windows installer runs the reset without asking | scripts/install-windows.ps1#L1051-L1051
     > --reset-state < NUL
-[^39]: The Linux reset rebuilds the program's parts and deletes no stored data | crates/tillandsias-headless/src/main.rs#L11554-L11570
+[^39]: The Linux reset rebuilds the program's parts and deletes no stored data | crates/tillandsias-headless/src/main.rs#L14732-L14748
     > A SOFT reset destroys DERIVED state only and deletes NO store under any
 [^40]: The Windows installer's rule: the gentle reset, with no prompt | scripts/install-windows.ps1#L1036-L1037
     > So SOFT reset is the default only and forever.

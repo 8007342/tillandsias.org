@@ -1,0 +1,1685 @@
+{
+ "from": "v56.12.17.1",
+ "host": "macuahuitl",
+ "judgement": [],
+ "kind": "run",
+ "learned": [],
+ "moved": [
+  {
+   "from": "build.sh#L3106-L3106",
+   "how": "block",
+   "n": 23,
+   "to": "build.sh#L4579-L4579",
+   "where": "level-2-phone"
+  },
+  {
+   "from": "scripts/build-macos-tray.sh#L267-L290",
+   "how": "quote",
+   "n": 24,
+   "to": "scripts/build-macos-tray.sh#L277-L300",
+   "where": "level-2-phone"
+  },
+  {
+   "from": ".github/workflows/release.yml#L800-L800",
+   "how": "block",
+   "n": 26,
+   "to": ".github/workflows/release.yml#L925-L925",
+   "where": "level-2-phone"
+  },
+  {
+   "from": ".github/workflows/release.yml#L789-L789",
+   "how": "block",
+   "n": 27,
+   "to": ".github/workflows/release.yml#L914-L914",
+   "where": "level-2-phone"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L167-L167",
+   "how": "block",
+   "n": 34,
+   "to": "crates/tillandsias-headless/src/main.rs#L306-L306",
+   "where": "level-2-phone"
+  },
+  {
+   "from": "scripts/install.sh#L359-L359",
+   "how": "block",
+   "n": 36,
+   "to": "scripts/install.sh#L378-L378",
+   "where": "level-2-phone"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L11554-L11570",
+   "how": "block",
+   "n": 39,
+   "to": "crates/tillandsias-headless/src/main.rs#L14732-L14748",
+   "where": "level-2-phone"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L25931-L25931",
+   "how": "block",
+   "n": 5,
+   "to": "crates/tillandsias-headless/src/main.rs#L32214-L32214",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L1830-L1830",
+   "how": "block",
+   "n": 10,
+   "to": "crates/tillandsias-headless/src/main.rs#L2343-L2343",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L27667-L27667",
+   "how": "block",
+   "n": 11,
+   "to": "plan/index.yaml#L27793-L27793",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L26930-L26930",
+   "how": "block",
+   "n": 12,
+   "to": "plan/index.yaml#L27056-L27056",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L37615-L37615",
+   "how": "block",
+   "n": 13,
+   "to": "plan/index.yaml#L37741-L37741",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/litmus-tests/unbound-grandfathered.txt#L1-L25",
+   "how": "quote",
+   "n": 14,
+   "to": "openspec/litmus-tests/unbound-grandfathered.txt#L9-L9",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L18710-L18710",
+   "how": "block",
+   "n": 21,
+   "to": "crates/tillandsias-headless/src/main.rs#L23536-L23536",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L19283-L19283",
+   "how": "block",
+   "n": 22,
+   "to": "crates/tillandsias-headless/src/main.rs#L24404-L24404",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/default/lib-common.sh#L4816-L4816",
+   "how": "block",
+   "n": 24,
+   "to": "images/default/lib-common.sh#L5607-L5607",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L8207-L8207",
+   "how": "block",
+   "n": 26,
+   "to": "plan/index.yaml#L8333-L8333",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L12407-L12407",
+   "how": "block",
+   "n": 27,
+   "to": "plan/index.yaml#L12533-L12533",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L18749-L18749",
+   "how": "block",
+   "n": 30,
+   "to": "crates/tillandsias-headless/src/main.rs#L23579-L23579",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L3764-L3767",
+   "how": "block",
+   "n": 31,
+   "to": "crates/tillandsias-headless/src/main.rs#L4794-L4797",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L11829-L11829",
+   "how": "block",
+   "n": 33,
+   "to": "crates/tillandsias-headless/src/main.rs#L15046-L15046",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L2140-L2140",
+   "how": "block",
+   "n": 34,
+   "to": "crates/tillandsias-headless/src/main.rs#L2679-L2679",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/transparent-https-caching/spec.md#L57-L62",
+   "how": "quote",
+   "n": 36,
+   "to": "openspec/specs/transparent-https-caching/spec.md#L65-L70",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/proxy-container/spec.md#L157-L157",
+   "how": "block",
+   "n": 38,
+   "to": "openspec/specs/proxy-container/spec.md#L223-L223",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/default/lib-common.sh#L2283-L2315",
+   "how": "block",
+   "n": 42,
+   "to": "images/default/lib-common.sh#L2655-L2687",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/proxy/squid.conf#L151-L156",
+   "how": "block",
+   "n": 43,
+   "to": "images/proxy/squid.conf#L160-L165",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L18338-L18338",
+   "how": "block",
+   "n": 46,
+   "to": "crates/tillandsias-headless/src/main.rs#L22910-L22910",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/accel_probe.rs#L4553-L4553",
+   "how": "block",
+   "n": 49,
+   "to": "crates/tillandsias-headless/src/accel_probe.rs#L4925-L4925",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/inference/entrypoint.sh#L954-L957",
+   "how": "block",
+   "n": 51,
+   "to": "images/inference/entrypoint.sh#L959-L962",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/inference-container/spec.md#L154-L159",
+   "how": "block",
+   "n": 52,
+   "to": "openspec/specs/inference-container/spec.md#L166-L171",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L6939-L6939",
+   "how": "block",
+   "n": 54,
+   "to": "crates/tillandsias-headless/src/main.rs#L9154-L9154",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L5886-L5886",
+   "how": "block",
+   "n": 55,
+   "to": "crates/tillandsias-headless/src/main.rs#L7914-L7914",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/inference-container/spec.md#L186-L193",
+   "how": "block",
+   "n": 56,
+   "to": "openspec/specs/inference-container/spec.md#L198-L205",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/inference/Containerfile#L149-L158",
+   "how": "quote",
+   "n": 58,
+   "to": "images/inference/Containerfile#L187-L196",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L9263-L9263",
+   "how": "block",
+   "n": 59,
+   "to": "plan/index.yaml#L9389-L9389",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L9419-L9419",
+   "how": "block",
+   "n": 60,
+   "to": "plan/index.yaml#L9545-L9545",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/git-mirror-service/spec.md#L470-L476",
+   "how": "block",
+   "n": 61,
+   "to": "openspec/specs/git-mirror-service/spec.md#L513-L519",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/git/pre-receive-hook.sh#L783-L783",
+   "how": "block",
+   "n": 63,
+   "to": "images/git/pre-receive-hook.sh#L788-L788",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/git/entrypoint.sh#L504-L504",
+   "how": "block",
+   "n": 69,
+   "to": "images/git/entrypoint.sh#L635-L635",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L14008-L14008",
+   "how": "block",
+   "n": 70,
+   "to": "crates/tillandsias-headless/src/main.rs#L17794-L17794",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L20538-L20538",
+   "how": "block",
+   "n": 72,
+   "to": "plan/index.yaml#L20664-L20664",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L19344-L19344",
+   "how": "block",
+   "n": 76,
+   "to": "crates/tillandsias-headless/src/main.rs#L24492-L24492",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/tillandsias-vault/spec.md#L359-L364",
+   "how": "block",
+   "n": 77,
+   "to": "openspec/specs/tillandsias-vault/spec.md#L375-L380",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/tillandsias-vault/spec.md#L263-L267",
+   "how": "block",
+   "n": 82,
+   "to": "openspec/specs/tillandsias-vault/spec.md#L279-L283",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/default/config-overlay/opencode/config.json#L66-L87",
+   "how": "block",
+   "n": 84,
+   "to": "images/default/config-overlay/opencode/config.json#L195-L216",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/default/config-overlay/mcp/forge-plan.sh#L1367",
+   "how": "block",
+   "n": 86,
+   "to": "images/default/config-overlay/mcp/forge-plan.sh#L1654",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L6796-L6873",
+   "how": "block",
+   "n": 92,
+   "to": "plan/index.yaml#L6922-L6999",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/local_web_preview.rs#L1194-L1200",
+   "how": "block",
+   "n": 96,
+   "to": "crates/tillandsias-headless/src/local_web_preview.rs#L1206-L1212",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/proxy/squid.conf#L183-L188",
+   "how": "block",
+   "n": 97,
+   "to": "images/proxy/squid.conf#L192-L197",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L44421-L44421",
+   "how": "block",
+   "n": 98,
+   "to": "plan/index.yaml#L44547-L44547",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L8662-L8662",
+   "how": "block",
+   "n": 99,
+   "to": "crates/tillandsias-headless/src/main.rs#L11348-L11348",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L42106-L42106",
+   "how": "block",
+   "n": 100,
+   "to": "plan/index.yaml#L42232-L42232",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L11183-L11185",
+   "how": "block",
+   "n": 101,
+   "to": "crates/tillandsias-headless/src/main.rs#L14329-L14331",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L33257-L33259",
+   "how": "block",
+   "n": 102,
+   "to": "crates/tillandsias-headless/src/main.rs#L40960-L40962",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/litmus-tests/unbound-grandfathered.txt#L21-L21",
+   "how": "block",
+   "n": 104,
+   "to": "openspec/litmus-tests/unbound-grandfathered.txt#L19-L19",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/chromium/Containerfile.core#L36-L37",
+   "how": "block",
+   "n": 105,
+   "to": "images/chromium/Containerfile.core#L44-L45",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/chromium/Containerfile.framework#L27-L47",
+   "how": "block",
+   "n": 106,
+   "to": "images/chromium/Containerfile.framework#L32-L52",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L16935-L16935",
+   "how": "block",
+   "n": 107,
+   "to": "crates/tillandsias-headless/src/main.rs#L21067-L21067",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L16759-L16761",
+   "how": "block",
+   "n": 108,
+   "to": "crates/tillandsias-headless/src/main.rs#L20891-L20893",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-browser-mcp/src/server.rs#L845-L849",
+   "how": "block",
+   "n": 110,
+   "to": "crates/tillandsias-browser-mcp/src/server.rs#L872-L876",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L22074-L22074",
+   "how": "block",
+   "n": 112,
+   "to": "plan/index.yaml#L22200-L22200",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L7862-L7862",
+   "how": "block",
+   "n": 116,
+   "to": "crates/tillandsias-headless/src/main.rs#L10495-L10495",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/forge-as-only-runtime/spec.md#L114-L115",
+   "how": "block",
+   "n": 122,
+   "to": "openspec/specs/forge-as-only-runtime/spec.md#L125-L126",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L19197-L19197",
+   "how": "block",
+   "n": 123,
+   "to": "crates/tillandsias-headless/src/main.rs#L24313-L24313",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L8399-L8399",
+   "how": "block",
+   "n": 125,
+   "to": "crates/tillandsias-headless/src/main.rs#L11022-L11022",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L11476-L11478",
+   "how": "block",
+   "n": 128,
+   "to": "crates/tillandsias-headless/src/main.rs#L14654-L14656",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L35373-L35373",
+   "how": "block",
+   "n": 129,
+   "to": "crates/tillandsias-headless/src/main.rs#L43659-L43659",
+   "where": "level-3-power"
+  },
+  {
+   "from": "openspec/specs/git-mirror-service/spec.md#L344-L363",
+   "how": "block",
+   "n": 130,
+   "to": "openspec/specs/git-mirror-service/spec.md#L387-L406",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-vm-layer/src/vz.rs#L3316-L3316",
+   "how": "block",
+   "n": 131,
+   "to": "crates/tillandsias-vm-layer/src/vz.rs#L4123-L4123",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-vm-layer/src/vz.rs#L1187-L1187",
+   "how": "block",
+   "n": 132,
+   "to": "crates/tillandsias-vm-layer/src/vz.rs#L1814-L1814",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L27804-L27804",
+   "how": "block",
+   "n": 133,
+   "to": "plan/index.yaml#L27930-L27930",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L27838-L27838",
+   "how": "block",
+   "n": 136,
+   "to": "plan/index.yaml#L27964-L27964",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L26924-L26924",
+   "how": "block",
+   "n": 137,
+   "to": "plan/index.yaml#L27050-L27050",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L37937-L37937",
+   "how": "block",
+   "n": 138,
+   "to": "plan/index.yaml#L38063-L38063",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L10197-L10197",
+   "how": "block",
+   "n": 140,
+   "to": "crates/tillandsias-headless/src/main.rs#L13269-L13269",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L10358-L10358",
+   "how": "block",
+   "n": 141,
+   "to": "crates/tillandsias-headless/src/main.rs#L13430-L13430",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L16185-L16185",
+   "how": "block",
+   "n": 143,
+   "to": "plan/index.yaml#L16311-L16311",
+   "where": "level-3-power"
+  },
+  {
+   "from": "plan/index.yaml#L12320-L12320",
+   "how": "block",
+   "n": 145,
+   "to": "plan/index.yaml#L12446-L12446",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L18384-L18385",
+   "how": "block",
+   "n": 146,
+   "to": "crates/tillandsias-headless/src/main.rs#L23143-L23144",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L30798-L30798",
+   "how": "block",
+   "n": 147,
+   "to": "crates/tillandsias-headless/src/main.rs#L37931-L37931",
+   "where": "level-3-power"
+  },
+  {
+   "from": "build.sh#L3581-L3581",
+   "how": "block",
+   "n": 148,
+   "to": "build.sh#L5124-L5124",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L19209-L19220",
+   "how": "block",
+   "n": 149,
+   "to": "crates/tillandsias-headless/src/main.rs#L24325-L24336",
+   "where": "level-3-power"
+  },
+  {
+   "from": "images/default/config-overlay/mcp/project-info.sh#L789-L789",
+   "how": "block",
+   "n": 151,
+   "to": "images/default/config-overlay/mcp/project-info.sh#L822-L822",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L11639-L11649",
+   "how": "block",
+   "n": 156,
+   "to": "crates/tillandsias-headless/src/main.rs#L14856-L14866",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L6823-L6826",
+   "how": "block",
+   "n": 159,
+   "to": "crates/tillandsias-headless/src/main.rs#L9038-L9041",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/local_web_preview.rs#L1020-L1027",
+   "how": "block",
+   "n": 160,
+   "to": "crates/tillandsias-headless/src/local_web_preview.rs#L1032-L1039",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/local_web_preview.rs#L2293-L2295",
+   "how": "block",
+   "n": 161,
+   "to": "crates/tillandsias-headless/src/local_web_preview.rs#L2524-L2526",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/local_web_preview.rs#L3204-L3211",
+   "how": "block",
+   "n": 164,
+   "to": "crates/tillandsias-headless/src/local_web_preview.rs#L3534-L3541",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-browser-mcp/src/server.rs#L769-L769",
+   "how": "block",
+   "n": 165,
+   "to": "crates/tillandsias-browser-mcp/src/server.rs#L796-L796",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-browser-mcp/src/server.rs#L976-L980",
+   "how": "block",
+   "n": 167,
+   "to": "crates/tillandsias-browser-mcp/src/server.rs#L1016-L1020",
+   "where": "level-3-power"
+  },
+  {
+   "from": "crates/tillandsias-podman/src/container_spec.rs#L478-L479",
+   "how": "block",
+   "n": 6,
+   "to": "crates/tillandsias-podman/src/container_spec.rs#L526-L527",
+   "where": "level-4-security"
+  },
+  {
+   "from": "openspec/specs/proxy-container/spec.md#L63-L74",
+   "how": "quote",
+   "n": 12,
+   "to": "openspec/specs/proxy-container/spec.md#L127-L138",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L4266-L4269",
+   "how": "block",
+   "n": 13,
+   "to": "crates/tillandsias-headless/src/main.rs#L6326-L6329",
+   "where": "level-4-security"
+  },
+  {
+   "from": ".github/workflows/release.yml#L376-L376",
+   "how": "block",
+   "n": 19,
+   "to": ".github/workflows/release.yml#L449-L449",
+   "where": "level-4-security"
+  },
+  {
+   "from": "plan/index.yaml#L12318-L12318",
+   "how": "block",
+   "n": 21,
+   "to": "plan/index.yaml#L12444-L12444",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-browser-mcp/src/server.rs#L976-L980",
+   "how": "block",
+   "n": 24,
+   "to": "crates/tillandsias-browser-mcp/src/server.rs#L1016-L1020",
+   "where": "level-4-security"
+  },
+  {
+   "from": "images/proxy/squid.conf#L70-L78",
+   "how": "quote",
+   "n": 31,
+   "to": "images/proxy/squid.conf#L85-L93",
+   "where": "level-4-security"
+  },
+  {
+   "from": "images/proxy/squid.conf#L146-L149",
+   "how": "block",
+   "n": 32,
+   "to": "images/proxy/squid.conf#L155-L158",
+   "where": "level-4-security"
+  },
+  {
+   "from": "openspec/specs/proxy-container/spec.md#L114-L114",
+   "how": "block",
+   "n": 33,
+   "to": "openspec/specs/proxy-container/spec.md#L180-L180",
+   "where": "level-4-security"
+  },
+  {
+   "from": "images/proxy/squid.conf#L39-L44",
+   "how": "block",
+   "n": 35,
+   "to": "images/proxy/squid.conf#L54-L59",
+   "where": "level-4-security"
+  },
+  {
+   "from": "images/proxy/squid.conf#L148-L153",
+   "how": "block",
+   "n": 37,
+   "to": "images/proxy/squid.conf#L157-L162",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L4151-L4153",
+   "how": "block",
+   "n": 39,
+   "to": "crates/tillandsias-headless/src/main.rs#L6060-L6062",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L4171-L4173",
+   "how": "block",
+   "n": 40,
+   "to": "crates/tillandsias-headless/src/main.rs#L6080-L6082",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L4355-L4357",
+   "how": "quote",
+   "n": 41,
+   "to": "crates/tillandsias-headless/src/main.rs#L6424-L6426",
+   "where": "level-4-security"
+  },
+  {
+   "from": "plan/index.yaml#L26013-L26013",
+   "how": "block",
+   "n": 45,
+   "to": "plan/index.yaml#L26139-L26139",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L14008-L14010",
+   "how": "block",
+   "n": 46,
+   "to": "crates/tillandsias-headless/src/main.rs#L17794-L17796",
+   "where": "level-4-security"
+  },
+  {
+   "from": "images/git/entrypoint.sh#L524-L525",
+   "how": "block",
+   "n": 47,
+   "to": "images/git/entrypoint.sh#L655-L656",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/vault_bootstrap.rs#L4543",
+   "how": "block",
+   "n": 50,
+   "to": "crates/tillandsias-headless/src/vault_bootstrap.rs#L4757",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/vault_bootstrap.rs#L4642",
+   "how": "block",
+   "n": 52,
+   "to": "crates/tillandsias-headless/src/vault_bootstrap.rs#L4856",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/vault_bootstrap.rs#L5043-L5046",
+   "how": "block",
+   "n": 53,
+   "to": "crates/tillandsias-headless/src/vault_bootstrap.rs#L5314-L5317",
+   "where": "level-4-security"
+  },
+  {
+   "from": "plan/index.yaml#L14455-L14455",
+   "how": "block",
+   "n": 54,
+   "to": "plan/index.yaml#L14581-L14581",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-podman/src/container_spec.rs#L478-L479",
+   "how": "block",
+   "n": 55,
+   "to": "crates/tillandsias-podman/src/container_spec.rs#L526-L527",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L15845",
+   "how": "block",
+   "n": 56,
+   "to": "crates/tillandsias-headless/src/main.rs#L19711",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L15673",
+   "how": "block",
+   "n": 57,
+   "to": "crates/tillandsias-headless/src/main.rs#L19519",
+   "where": "level-4-security"
+  },
+  {
+   "from": "build.sh#L6452",
+   "how": "block",
+   "n": 61,
+   "to": "build.sh#L7894",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-podman/src/container_spec.rs#L142-L145",
+   "how": "block",
+   "n": 63,
+   "to": "crates/tillandsias-podman/src/container_spec.rs#L150-L153",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L15250-L15253",
+   "how": "block",
+   "n": 64,
+   "to": "crates/tillandsias-headless/src/main.rs#L19090-L19093",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L15654-L15656",
+   "how": "block",
+   "n": 65,
+   "to": "crates/tillandsias-headless/src/main.rs#L19500-L19502",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-windows-tray/src/wsl_lifecycle.rs#L1986-L1987",
+   "how": "block",
+   "n": 70,
+   "to": "crates/tillandsias-windows-tray/src/wsl_lifecycle.rs#L2456-L2457",
+   "where": "level-4-security"
+  },
+  {
+   "from": ".github/workflows/release.yml#L341-L343",
+   "how": "block",
+   "n": 72,
+   "to": ".github/workflows/release.yml#L414-L416",
+   "where": "level-4-security"
+  },
+  {
+   "from": ".github/workflows/release.yml#L597",
+   "how": "block",
+   "n": 73,
+   "to": ".github/workflows/release.yml#L708",
+   "where": "level-4-security"
+  },
+  {
+   "from": ".github/workflows/release.yml#L912-L913",
+   "how": "block",
+   "n": 74,
+   "to": ".github/workflows/release.yml#L1055-L1056",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L11641-L11641",
+   "how": "block",
+   "n": 81,
+   "to": "crates/tillandsias-headless/src/main.rs#L14858-L14858",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/vault_bootstrap.rs#L4928",
+   "how": "block",
+   "n": 86,
+   "to": "crates/tillandsias-headless/src/vault_bootstrap.rs#L5199",
+   "where": "level-4-security"
+  },
+  {
+   "from": "openspec/specs/tillandsias-vault/spec.md#L140",
+   "how": "block",
+   "n": 87,
+   "to": "openspec/specs/tillandsias-vault/spec.md#L156",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-podman/src/client.rs#L1011-L1013",
+   "how": "block",
+   "n": 90,
+   "to": "crates/tillandsias-podman/src/client.rs#L1045-L1047",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-vm-layer/src/vz.rs#L1437",
+   "how": "block",
+   "n": 93,
+   "to": "crates/tillandsias-vm-layer/src/vz.rs#L2080",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L15210",
+   "how": "block",
+   "n": 95,
+   "to": "crates/tillandsias-headless/src/main.rs#L19050",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L5642",
+   "how": "block",
+   "n": 97,
+   "to": "crates/tillandsias-headless/src/main.rs#L7640",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L4211-L4212",
+   "how": "block",
+   "n": 102,
+   "to": "crates/tillandsias-headless/src/main.rs#L6257-L6258",
+   "where": "level-4-security"
+  },
+  {
+   "from": "openspec/specs/tillandsias-vault/spec.md#L436-L439",
+   "how": "block",
+   "n": 109,
+   "to": "openspec/specs/tillandsias-vault/spec.md#L452-L455",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/vault_bootstrap.rs#L3778-L3782",
+   "how": "block",
+   "n": 110,
+   "to": "crates/tillandsias-headless/src/vault_bootstrap.rs#L4078-L4082",
+   "where": "level-4-security"
+  },
+  {
+   "from": "crates/tillandsias-headless/src/main.rs#L11604-L11606",
+   "how": "block",
+   "n": 111,
+   "to": "crates/tillandsias-headless/src/main.rs#L14786-L14788",
+   "where": "level-4-security"
+  },
+  {
+   "from": "images/git/pre-receive-hook.sh#L169-L177",
+   "how": "block",
+   "n": 117,
+   "to": "images/git/pre-receive-hook.sh#L174-L182",
+   "where": "level-4-security"
+  },
+  {
+   "from": "methodology/convergence.yaml#L502-L504",
+   "how": "block",
+   "n": 8,
+   "to": "methodology/convergence.yaml#L522-L524",
+   "where": "level-5-phd"
+  },
+  {
+   "from": "methodology/convergence.yaml#L420-L424",
+   "how": "block",
+   "n": 30,
+   "to": "methodology/convergence.yaml#L440-L444",
+   "where": "level-5-phd"
+  },
+  {
+   "from": "scripts/local-ci.sh#L588-L590",
+   "how": "block",
+   "n": 43,
+   "to": "scripts/local-ci.sh#L571-L573",
+   "where": "level-5-phd"
+  },
+  {
+   "from": "scripts/local-ci.sh#L641-L641",
+   "how": "block",
+   "n": 45,
+   "to": "scripts/local-ci.sh#L624-L624",
+   "where": "level-5-phd"
+  }
+ ],
+ "next_run": [],
+ "pins_after": {
+  "level-1-five": "v56.12.17.1",
+  "level-2-phone": "v56.12.17.1",
+  "level-3-power": "v56.12.17.1",
+  "level-4-security": "v56.12.17.1",
+  "level-5-phd": "v56.12.17.1"
+ },
+ "pins_before": {
+  "level-1-five": "v56.12.17.1",
+  "level-2-phone": "v56.10.20.1",
+  "level-3-power": "v56.10.20.1",
+  "level-4-security": "v56.10.20.1",
+  "level-5-phd": "v56.11.7.1"
+ },
+ "pins_moved": [
+  "level-2-phone",
+  "level-3-power",
+  "level-4-security",
+  "level-5-phd"
+ ],
+ "review_queue": [
+  {
+   "changed": [
+    "scripts/install-macos.sh"
+   ],
+   "excerpt": "On a Mac, the app has not yet",
+   "flag": "RED",
+   "level": "level-2-phone"
+  },
+  {
+   "changed": [
+    "scripts/build-macos-tray.sh",
+    "scripts/install-macos.sh"
+   ],
+   "excerpt": "The fix needs a paid Apple developer membership,",
+   "flag": "PATH",
+   "level": "level-2-phone"
+  },
+  {
+   "changed": [
+    ".github/workflows/release.yml"
+   ],
+   "excerpt": "The Windows downloads are not signed yet.[^27] One",
+   "flag": "RED",
+   "level": "level-2-phone"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs"
+   ],
+   "excerpt": "The Linux program shows a version number but",
+   "flag": "RED",
+   "level": "level-2-phone"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs"
+   ],
+   "excerpt": "Works out of the box. The tool cache",
+   "flag": "GREEN",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "images/default/lua/startup-context.md.tmpl",
+    "openspec/specs/forge-hot-cold-split/spec.md",
+    "plan/index.yaml"
+   ],
+   "excerpt": "The storage spec names four RAM-backed roots and",
+   "flag": "RED",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "plan/index.yaml"
+   ],
+   "excerpt": "The RAM gate and memory ceiling are a",
+   "flag": "PATH",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs"
+   ],
+   "excerpt": "The trust wiring is pinned by a test:",
+   "flag": "GREEN",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs",
+    "openspec/specs/inference-container/spec.md"
+   ],
+   "excerpt": "A failed model-readiness wait is non-fatal, so it",
+   "flag": "GREEN",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "images/inference/entrypoint.sh"
+   ],
+   "excerpt": "The first-run engine download now pins an Ollama",
+   "flag": "GREEN",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs",
+    "images/inference/Containerfile",
+    "openspec/specs/inference-container/spec.md",
+    "scripts/lua/windows-host-capability-probe.lua"
+   ],
+   "excerpt": "Two limits remain. GPUs reach the container only",
+   "flag": "RED",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "plan/index.yaml"
+   ],
+   "excerpt": "NPUs have two planned fixes, neither started —",
+   "flag": "PATH",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "images/inference/Containerfile"
+   ],
+   "excerpt": "For the health check, no fix is planned",
+   "flag": "PATH",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs",
+    "images/git/entrypoint.sh",
+    "openspec/specs/git-mirror-service/spec.md"
+   ],
+   "excerpt": "The push path inside the enclave is anonymous:",
+   "flag": "RED",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "plan/index.yaml"
+   ],
+   "excerpt": "Turning the SSH lane on by default is",
+   "flag": "PATH",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs"
+   ],
+   "excerpt": "The token is injected at container start with",
+   "flag": "GREEN",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "images/default/lua/startup-context.md.tmpl",
+    "openspec/specs/tillandsias-vault/spec.md"
+   ],
+   "excerpt": "The context file tells the agent the vault",
+   "flag": "RED",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "images/default/config-overlay/opencode/config.json",
+    "images/default/lua/startup-context.md.tmpl",
+    "plan/index.yaml"
+   ],
+   "excerpt": "The context file tells the Claude lane about",
+   "flag": "RED",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "plan/index.yaml"
+   ],
+   "excerpt": "No fix is planned yet for the Claude-lane",
+   "flag": "PATH",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/local_web_preview.rs",
+    "crates/tillandsias-headless/src/main.rs",
+    "plan/index.yaml"
+   ],
+   "excerpt": "A sibling never mounts `.git`, `.env` or the",
+   "flag": "GREEN",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/local_web_preview.rs",
+    "crates/tillandsias-headless/src/main.rs",
+    "openspec/litmus-tests/unbound-grandfathered.txt"
+   ],
+   "excerpt": "The feature's own spec still calls itself a",
+   "flag": "RED",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-browser-mcp/src/allowlist.rs",
+    "crates/tillandsias-browser-mcp/src/server.rs",
+    "openspec/specs/host-browser-mcp/spec.md",
+    "scripts/launch-chromium.sh"
+   ],
+   "excerpt": "The browser spec still says evaluation is disabled",
+   "flag": "RED",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "plan/index.yaml"
+   ],
+   "excerpt": "Planned and not started: remove the orphaned Chrome",
+   "flag": "PATH",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "build.sh",
+    "crates/tillandsias-headless/src/main.rs",
+    "scripts/lua/check-enclave-membership-documented.lua"
+   ],
+   "excerpt": "Isolation is structural — one `--internal` network, exactly",
+   "flag": "GREEN",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs",
+    "scripts/lua/check-enclave-membership-documented.lua"
+   ],
+   "excerpt": "One thing the spec asks for is missing;",
+   "flag": "RED",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs",
+    "scripts/lua/check-enclave-network-internal.lua",
+    "scripts/orchestrate-enclave.sh",
+    "scripts/run-forge-project.sh"
+   ],
+   "excerpt": "The stack script, the tray launcher and the",
+   "flag": "GREEN",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs",
+    "openspec/specs/inference-container/spec.md"
+   ],
+   "excerpt": "On Linux the reset boundary is documented per",
+   "flag": "GREEN",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "openspec/specs/git-mirror-service/spec.md",
+    "plan/index.yaml"
+   ],
+   "excerpt": "The spec also promises that your host working",
+   "flag": "RED",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-vm-layer/src/vz.rs",
+    "plan/index.yaml"
+   ],
+   "excerpt": "On macOS the \"cache survives\" line is not",
+   "flag": "RED",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "plan/index.yaml"
+   ],
+   "excerpt": "Planned and not started: prove survival end to",
+   "flag": "PATH",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "plan/index.yaml"
+   ],
+   "excerpt": "On Windows, wiping the guest used to leave",
+   "flag": "RED",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "plan/index.yaml"
+   ],
+   "excerpt": "The reconcile half is blocked: the delivery reply",
+   "flag": "PATH",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs",
+    "plan/index.yaml"
+   ],
+   "excerpt": "A host's container engine used to carry a",
+   "flag": "RED",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs",
+    "plan/index.yaml"
+   ],
+   "excerpt": "The global-config half is done: re-running initialisation fixes",
+   "flag": "PATH",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "methodology/ci.yaml"
+   ],
+   "excerpt": "No server checks a change when it is",
+   "flag": "RED",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "methodology/ci.yaml"
+   ],
+   "excerpt": "This is a deliberate choice to save cost,",
+   "flag": "PATH",
+   "level": "level-3-power"
+  },
+  {
+   "changed": [
+    "docs/cheatsheets/enclave-architecture.md"
+   ],
+   "excerpt": "The threat model is written down, including the",
+   "flag": "GREEN",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs",
+    "crates/tillandsias-podman/src/container_spec.rs",
+    "openspec/litmus-tests/litmus-podman-idiomatic-security-flags.yaml"
+   ],
+   "excerpt": "Production hardening checks now survive release compilation: the",
+   "flag": "GREEN",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs",
+    "crates/tillandsias-podman/src/client.rs",
+    "crates/tillandsias-podman/src/container_spec.rs",
+    "openspec/litmus-tests/litmus-podman-idiomatic-security-flags.yaml"
+   ],
+   "excerpt": "Enforcement is still incomplete across launch paths: proxy,",
+   "flag": "RED",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "build.sh",
+    "crates/tillandsias-headless/src/main.rs",
+    "crates/tillandsias-podman/src/container_spec.rs",
+    "plan/index.yaml",
+    "scripts/lua/check-litmus-steps-can-fail.lua",
+    "scripts/lua/scan-litmus-false-pass.lua"
+   ],
+   "excerpt": "The checked serializer and forge callers are the",
+   "flag": "PATH",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/vault_bootstrap.rs",
+    "crates/tillandsias-windows-tray/src/wsl_lifecycle.rs"
+   ],
+   "excerpt": "SELinux confinement is disabled on every forge, so",
+   "flag": "RED",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "openspec/specs/default-image/spec.md"
+   ],
+   "excerpt": "MCS labelling of the forge is recorded as",
+   "flag": "PATH",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "openspec/specs/proxy-container/spec.md"
+   ],
+   "excerpt": "This is **not** a MITM at all. The",
+   "flag": "GREEN",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "images/proxy/squid.conf"
+   ],
+   "excerpt": "The proxy originates no TLS of its own,",
+   "flag": "GREEN",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "images/proxy/squid.conf",
+    "openspec/specs/proxy-container/spec.md"
+   ],
+   "excerpt": "The permissive port now binds to loopback inside",
+   "flag": "GREEN",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs",
+    "scripts/lua/clamp-ca-material.lua"
+   ],
+   "excerpt": "The stable release now puts the CA bundle",
+   "flag": "GREEN",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs"
+   ],
+   "excerpt": "Moving the directory does not make its permissions",
+   "flag": "RED",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "plan/index.yaml"
+   ],
+   "excerpt": "The planned fix is to create the directory",
+   "flag": "PATH",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs",
+    "openspec/specs/proxy-container/spec.md"
+   ],
+   "excerpt": "The published proxy spec describes something the code",
+   "flag": "RED",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "openspec/specs/git-mirror-service/spec.md"
+   ],
+   "excerpt": "The mirror holds the upstream credential and mediates",
+   "flag": "GREEN",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "openspec/specs/git-mirror-service/spec.md"
+   ],
+   "excerpt": "The write path the agent pushes to is",
+   "flag": "RED",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs",
+    "images/git/entrypoint.sh",
+    "images/git/pre-receive-hook.sh",
+    "openspec/specs/git-mirror-service/spec.md"
+   ],
+   "excerpt": "The spec labels it *interim* and constrains what",
+   "flag": "PATH",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-vm-layer/src/vz.rs",
+    "crates/tillandsias-windows-tray/src/wsl_lifecycle.rs",
+    "scripts/lua/check-secure-wire-single-reader.lua"
+   ],
+   "excerpt": "An absent secure-wire setting now selects encryption, blank",
+   "flag": "GREEN",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    ".github/workflows/release.yml"
+   ],
+   "excerpt": "Release artifacts are signed with Sigstore cosign keyless",
+   "flag": "GREEN",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    ".github/workflows/release.yml",
+    "images/git/Containerfile"
+   ],
+   "excerpt": "The signature proves less than it looks like.",
+   "flag": "RED",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "plan/index.yaml"
+   ],
+   "excerpt": "Recorded only as research — a study of",
+   "flag": "PATH",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    ".github/workflows/release.yml"
+   ],
+   "excerpt": "The macOS lane is the exception: it signs",
+   "flag": "RED",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "scripts/install-macos.sh",
+    "scripts/install-windows.ps1",
+    "scripts/install.sh"
+   ],
+   "excerpt": "Nothing a user runs by default checks a",
+   "flag": "RED",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/main.rs",
+    "crates/tillandsias-headless/src/vault_bootstrap.rs"
+   ],
+   "excerpt": "The application's Linux `--reset-state` no longer clears host-held",
+   "flag": "RED",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/vault_bootstrap.rs"
+   ],
+   "excerpt": "The clearer's own documentation names the uninstall command",
+   "flag": "PATH",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/vault_bootstrap.rs",
+    "openspec/specs/tillandsias-vault/spec.md"
+   ],
+   "excerpt": "The keychain is the only durable copy of",
+   "flag": "GREEN",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-headless/src/vault_bootstrap.rs"
+   ],
+   "excerpt": "With no usable keychain, credentials do not survive",
+   "flag": "RED",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-browser-mcp/src/server.rs",
+    "scripts/lua/check-no-host-browser-launch.lua"
+   ],
+   "excerpt": "The browser an agent can drive is a",
+   "flag": "GREEN",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "crates/tillandsias-browser-mcp/src/server.rs",
+    "openspec/specs/host-browser-mcp/spec.md"
+   ],
+   "excerpt": "The browser spec still says evaluation is disabled",
+   "flag": "RED",
+   "level": "level-4-security"
+  },
+  {
+   "changed": [
+    "methodology/proximity.yaml",
+    "scripts/lua/check-requirement-ids.lua"
+   ],
+   "excerpt": "Requirement identifiers now exist and a gate checks",
+   "flag": "GREEN",
+   "level": "level-5-phd"
+  },
+  {
+   "changed": [
+    "scripts/lua/centicolon-grade-observed.lua",
+    "scripts/lua/centicolon-grade-static.lua"
+   ],
+   "excerpt": "CentiColons make declared residuals observable, but the stable",
+   "flag": "RED",
+   "level": "level-5-phd"
+  },
+  {
+   "changed": [
+    "scripts/local-ci.sh"
+   ],
+   "excerpt": "The scorer marks a tombstone as a broken",
+   "flag": "RED",
+   "level": "level-5-phd"
+  },
+  {
+   "changed": [
+    "methodology/philosophy.yaml"
+   ],
+   "excerpt": "The methodology explicitly withdraws the strong-law citation because",
+   "flag": "GREEN",
+   "level": "level-5-phd"
+  },
+  {
+   "changed": [
+    "docs/cheatsheets/centicolon-dashboard.md",
+    "methodology/proximity.yaml",
+    "scripts/local-ci.sh",
+    "scripts/lua/local-ci-check-catalog.lua"
+   ],
+   "excerpt": "The shell scorer now delegates arithmetic to the",
+   "flag": "RED",
+   "level": "level-5-phd"
+  },
+  {
+   "changed": [
+    "methodology/litmus-framework.yaml",
+    "scripts/lua/centicolon-grade-observed.lua",
+    "scripts/lua/centicolon-grade-static.lua"
+   ],
+   "excerpt": "The framework specification still describes a separate scoring",
+   "flag": "PATH",
+   "level": "level-5-phd"
+  },
+  {
+   "changed": [
+    "methodology/convergence.yaml"
+   ],
+   "excerpt": "The methodology's own complexity constraint — methodology-to-codebase ratio",
+   "flag": "RED",
+   "level": "level-5-phd"
+  },
+  {
+   "changed": [
+    "methodology/convergence.yaml"
+   ],
+   "excerpt": "The rule names two measurement procedures[^30]; no enforcing",
+   "flag": "PATH",
+   "level": "level-5-phd"
+  },
+  {
+   "changed": [
+    "methodology/versioning.yaml"
+   ],
+   "excerpt": "Componentwise maximum gives version tuples a join-semilattice. The",
+   "flag": "GREEN",
+   "level": "level-5-phd"
+  },
+  {
+   "changed": [
+    "methodology/versioning.yaml"
+   ],
+   "excerpt": "That same versioning document defines its two leading",
+   "flag": "RED",
+   "level": "level-5-phd"
+  }
+ ],
+ "steps": {
+  "anchors": {
+   "secs": 1.9,
+   "verdict": "ok:anchors:138"
+  },
+  "checked_build": {
+   "secs": 1.2,
+   "verdict": "ok:checked-build"
+  },
+  "fetch": {
+   "secs": 2.9,
+   "verdict": "ok:checkouts:/home/tlatoani/.cache/tillandsias-org/clones"
+  },
+  "metrics": {
+   "secs": 10.2,
+   "verdict": "ok:metrics:0"
+  },
+  "metrics_verify": {
+   "secs": 11.0,
+   "verdict": "ok:metrics-verified:2713"
+  },
+  "snapshot": {
+   "secs": 0.1,
+   "verdict": "snapshot: 191 specs, 223 archived changes at v56.12.17.1"
+  },
+  "snapshot-stack": {
+   "secs": 0.0,
+   "verdict": "snapshot-stack: 1950 nodes, 3176 edges at v56.12.17.1"
+  }
+ },
+ "to": "v56.12.17.1",
+ "ts": "2026-12-23T02:51:48Z"
+}
