@@ -28,16 +28,16 @@ The intended egress boundary is **network placement plus proxy environment varia
 
 @fig:gate
 
-> GREEN: This is **not** a blanket MITM. The proxy peeks at the handshake and then splices — passes through undecrypted — everything but one exact hostname, GitHub's release-asset CDN, bumped so large binaries can be cached. Registries, GitHub's APIs and every auth endpoint stay end-to-end encrypted.[^9]
-> PROVEN: The policy is three lines of a config file you can read, and the bump is scoped to one client-requested server name.[^9]
+> GREEN: This is **not** a MITM at all. The proxy peeks at the handshake to read the requested hostname, then splices — passes through undecrypted — every connection it allows, and ends the ones outside the allowed set. It decrypts nothing: registries, GitHub's APIs, release downloads and every auth endpoint stay end-to-end encrypted, and each client checks the origin's real certificate itself.[^9]
+> PROVEN: The policy is a few lines of a config file you can read, and the specification forbids any rule that decrypts a connection.[^9]
 
-> GREEN: Where it does terminate TLS it still verifies upstream against the system trust store, and the config carries a written rule never to disable peer or domain verification — that would hide a real origin MITM behind a proxy-issued certificate.[^10]
+> GREEN: The proxy originates no TLS of its own, so there is no upstream connection of its own to leave unverified, and the config carries a written rule never to add a decrypting rule or to disable peer or domain verification — that would hide a real origin MITM behind a proxy-issued certificate.[^10]
 
-The cost of that restraint: with one host decrypted the proxy does **no payload inspection** — hostnames, not content — and its default-deny allowlist admits anyone-can-publish namespaces, so an allowlist hit is no evidence of a benign destination.[^3][^30] What it buys is a denial that looks like a network fault: a refused runtime request gets a TCP reset, not a page to negotiate with — the config's behaviour; the spec still promises a 403.[^37][^38]
+The cost of that restraint: with every connection passed through undecrypted the proxy does **no payload inspection** — hostnames, not content — and its default-deny allowlist admits anyone-can-publish namespaces, so an allowlist hit is no evidence of a benign destination.[^3][^30] What it buys is a denial that looks like a network fault: a refused runtime request gets a TCP reset, not a page to negotiate with; the specification says the same.[^37][^38]
 
 > GREEN: The permissive port now binds to loopback inside the proxy container, so an enclave peer cannot reach it by the proxy's network address.[^31] Its access rules remain permissive for a process inside that container,[^32][^33] and the decision to use it for builds or remove it remains open.[^35][^36]
 
-> GREEN: The stable release now puts the CA bundle under per-user persistent state instead of `/tmp`, so reboot cleanup no longer removes its declared location.[^28][^43][^91] On Unix, new key material is clamped to owner-only before publication, and the existing-key path attempts the same repair; the non-Unix helper is a documented no-op.[^39][^40][^41] This addresses the code side of a defect whose earlier fix had not reached material already created on hosts.[^11]
+> GREEN: The stable release now puts the CA bundle under per-user persistent state instead of `/tmp`, so reboot cleanup no longer removes its declared location.[^28][^43][^91] On Unix, new key material is clamped to owner-only before publication, and the existing-key path attempts the same repair; the non-Unix helper is a documented no-op.[^39][^40][^41] A code fix alone cannot repair key material an older build already created, so a host-side script re-clamps it.[^11]
 
 > RED: Moving the directory does not make its permissions private by construction: the launcher still creates it with ordinary recursive directory creation.[^102]
 > PATH: The planned fix is to create the directory privately before any key is written.[^45] It has not landed.
@@ -95,7 +95,7 @@ A release exposed a second boundary: the tray and guest are different executable
 > RED: The macOS lane is the exception: it signs an allow-list of three named assets and runs no integrity check, so its checksum manifest ships without a bundle[^73] — the allow-list shape the Windows lane's own comment blames for an installer once shipping bare.[^74]
 > PATH: No fix is planned yet.
 
-> RED: Nothing a user runs by default checks a signature; only the hand-run verifier does. The install scripts fetch the checksum manifest over the same channel as the binary and on Linux continue without it;[^75][^76][^77] no install path verifies a cosign bundle, and the updater's spec asks for no verification.[^79] The Windows installer verifies a SHA-256 taken from the manifest it fetched beside the zip and nothing else.[^76]
+> RED: Nothing a user runs by default checks a signature; only the hand-run verifier does. The install scripts fetch the checksum manifest over the same channel as the binary; the Linux installer refuses to install when the manifest is missing or does not name the asset, unless an explicit override is set,[^75] and the Windows and macOS installers likewise fetch it beside the download;[^76][^77] no install path verifies a cosign bundle, and the updater's spec asks for no verification.[^79] The Windows installer verifies a SHA-256 taken from the manifest it fetched beside the zip and nothing else.[^76]
 > PATH: An open defect asks the Windows installer to verify the manifest's cosign bundle before trusting it and to refuse a bad signature; it is not fixed in this release.[^115] Another asks that the install entry point either verify its own bundle or state in writing that transport trust is the anchor.[^116] No fix is planned for the updater.
 
 ## Where ephemerality stops being a control
@@ -105,8 +105,9 @@ Ephemerality resets *compute*, not *identity*. Of what survives teardown, the se
 > RED: The application's Linux `--reset-state` no longer clears host-held Vault credentials. It asks the keyring first, announces what it keeps, and leaves the Vault store and both keyring entries in place under every outcome.[^81][^111] That is deliberate: a reset renews compute and keeps identity; the only code that deletes the unseal material is a clearer reserved for an uninstall command that no code calls yet.[^110] A bare `podman system reset` still clears only Podman state. We have not re-checked the macOS and Windows resets for this release.
 > PATH: The clearer's own documentation names the uninstall command as its caller, and that command is not in the binary; until it lands, nothing shipped removes the share on request.[^110]
 
-> RED: The keychain is not the only copy. The vault spec now says the share lives only in an unlocking keyring and that there is no persisted fallback share file,[^109] yet where no OS keyring is available the launcher still writes the share to a plaintext file in its cache directory,[^83] and inside a VM guest it writes that file on initialization.[^84] Only a hand-run clean-room script clears those fallback files;[^23] the ordinary key lookup can still use a persistent file[^85][^86] while the spec says persistent on-disk copies are deleted immediately.[^87]
-> PATH: Replace the persistent fallback with the ephemeral handoff the spec now describes, or revise the spec to state the actual lifetime; no completed remedy for ordinary operation is recorded here.
+> GREEN: The keychain is the only durable copy of the share. The vault spec says there is no persisted fallback share file and that every on-disk copy is deleted immediately,[^109][^87] and the launcher no longer writes one: inside a VM guest the share is held in memory as the host delivered it,[^84] where no OS keyring is available it lives only for the life of the process,[^109] and the launcher deletes any plaintext credential files an older build left behind.[^83] While the share is in the keychain the existing store is preserved across launches.[^86]
+> RED: With no usable keychain, credentials do not survive a restart. The unseal key is read from the keyring on every launch, and a key the store rejects makes the store unopenable, so it is wiped once and you sign in again.[^85][^23]
+> PATH: No fix is planned yet: losing credentials was chosen over keeping them unencrypted on disk.
 
 ## Blast radius, autonomy, auditability
 
@@ -124,8 +125,8 @@ The convergence argument you already have is not a security argument, and the pr
 
 ## Footnotes
 
-[^1]: Podman the only host dependency on Linux; macOS/Windows provision a VM | README.md#L52-L53
-    > Podman is the only host dependency on Linux (auto-detected). macOS and Windows provision a lightweight Fedora-based utility VM; no host Podman required.
+[^1]: Linux runs rootless Podman directly; macOS and Windows run a Fedora VM or WSL2 distro | README.md#L54-L58
+    > - **Per-platform substrate** — rootless Podman directly on Linux; on macOS a Fedora VM under Apple's Virtualization.framework, reached over vsock (`vm-provisioning-lifecycle`, `vsock-transport`); on Windows a Fedora WSL2 distro (`wsl-runtime`).
 [^2]: Escape lands as the invoking user's UID on the host, with `$HOME` only | openspec/specs/podman-idiomatic-patterns/spec.md#L220-L221
     > - **THEN** the escaped process runs as the invoking user's UID on the host, not as root - **AND** it has access only to `$HOME` and user-owned resources
 [^3]: Enclave architecture — attack scenarios and stated limits | docs/cheatsheets/enclave-architecture.md#L217-L225
@@ -134,21 +135,21 @@ The convergence argument you already have is not a security argument, and the pr
     > pub const MANDATORY_HARDENING_FLAGS: [&str; 4] = [ "--userns=keep-id", "--cap-drop=ALL", "--security-opt=no-new-privileges", "--security-opt=label=disable", ];
 [^5]: SELinux MCS labelling recorded as a planned future phase | openspec/specs/default-image/spec.md#L768-L769
     > future release will apply SELinux MCS labels to the forge domain, adding mandatory access control at the boundary layer.
-[^6]: Checked serialization refuses an invalid launch in every build profile | crates/tillandsias-podman/src/container_spec.rs#L478-L479
+[^6]: Checked serialization refuses an invalid launch in every build profile | crates/tillandsias-podman/src/container_spec.rs#L526-L527
     > crate::policy::validate_launch_argv(&argv)?; Ok(argv)
 [^7]: Historical false-pass defect and its corpus-wide guard | openspec/litmus-tests/litmus-podman-idiomatic-security-flags.yaml#L7-L13
     > Both branches printed what the harness was looking for, so the greps decided nothing
-[^8]: The false-pass scanner: advisory, no caller gates on it, skips over half the corpus, keyed on a non-zero exit | scripts/scan-litmus-false-pass.sh#L8-L48
-    > Advisory — no caller gates on it.
-[^9]: Peek at step 1, bump one exact hostname, splice everything else | images/proxy/squid.conf#L122-L139
-    > ssl_bump peek ssl_bump_step1 ssl_bump bump github_release_assets ssl_bump splice all
-[^10]: Upstream verification is kept, with a written rule against disabling it | images/proxy/squid.conf#L88-L97
-    > verification MUST remain enabled. Never add DONT_VERIFY_PEER or DONT_VERIFY_DOMAIN: doing so would hide an origin MITM behind a proxy-issued certificate that enclave clients trust.
-[^11]: Host-side CA re-clamp, and why a code fix alone did not repair key material already created | scripts/clamp-ca-material.sh#L26-L54
-    > Two hosts were found with a world-readable CA private key days after the packet closed
-[^12]: Spec: per-launch EC P-256 root-and-intermediate chain on tmpfs | openspec/specs/proxy-container/spec.md#L63-L74
+[^8]: The false-pass scanner: advisory, no caller gates on it, sees less than half the corpus | scripts/lua/scan-litmus-false-pass.lua#L20-L31
+    > Advisory: no caller gates on it, exit 0 always.
+[^9]: Peek at step 1, splice the rest; the spec forbids any bump rule | openspec/specs/proxy-container/spec.md#L54-L61
+    > The last rule SHALL be `ssl_bump splice all`. The configuration MUST NOT contain an `ssl_bump bump` or `ssl_bump stare` rule for any host, and the listeners MUST set `generate-host-certificates=off`.
+[^10]: The proxy originates no TLS; verification is the client's, with a written rule against disabling it | images/proxy/squid.conf#L95-L98
+    > A spliced connection is verified by the CLIENT against the origin's real certificate, end to end. Never add a bump rule, a DONT_VERIFY_PEER or a DONT_VERIFY_DOMAIN flag here.
+[^11]: Host-side CA re-clamp, and why a code fix alone does not repair key material already created | scripts/lua/clamp-ca-material.lua#L9-L12
+    > A security fix that changes how material is CREATED is only half done; the material already created is the other half, and the binary that created it cannot repair it.
+[^12]: Spec: per-launch EC P-256 root-and-intermediate chain on tmpfs | openspec/specs/proxy-container/spec.md#L127-L138
     > The system SHALL generate a fresh two-level CA chain on every proxy launch. The chain SHALL consist of a self-signed Root CA and an Intermediate CA signed by the root, both using EC P-256 keys. All key material SHALL be stored on tmpfs
-[^13]: Launcher generates self-signed RSA-2048 CA with a 30-day life | crates/tillandsias-headless/src/main.rs#L4266-L4269
+[^13]: Launcher generates self-signed RSA-2048 CA with a 30-day life | crates/tillandsias-headless/src/main.rs#L6326-L6329
     > "req", "-x509", "-newkey", "rsa:2048",
 [^14]: Anonymous receive-pack listener; network placement is not authentication; owners named, no date | openspec/specs/git-mirror-service/spec.md#L52-L72
     > Network placement SHALL NOT be described as client authentication: any enclave peer can still create or fast-forward refs and cause the privileged relay to carry them upstream.
@@ -160,17 +161,17 @@ The convergence argument you already have is not a security argument, and the pr
     > implement the e2e encrypted socket channel in ALL places, enable it at runtime with a flag, then advance through STABLE VERIFIABLE MATURITY GATES to secure-by-default and finally to removal of the insecure path.
 [^18]: Per-boot key hardening — approved, deferred, unimplemented | plan/issues/encrypted-channel-perboot-key-hardening-2026-07-01.md#L1-L22
     > This packet is the operator-approved **later hardening**: mix in a **per-boot secret** the host controls, so a leaked release secret alone no longer lets an attacker with a matching-release binary attach across a different VM boot.
-[^19]: Keyless signing recorded in the Rekor transparency log, and the verification identity regexp that pins the repo name only | .github/workflows/release.yml#L376-L376
+[^19]: Keyless signing recorded in the Rekor transparency log, and the verification identity regexp that pins the repo name only | .github/workflows/release.yml#L449-L449
     > --certificate-identity-regexp "https://github.com/.*/tillandsias/"
 [^20]: Base images pinned by mutable tag | images/git/Containerfile#L19-L21
     > FROM docker.io/hashicorp/vault:1.18 AS vault-agent FROM docker.io/library/alpine:3.20
-[^21]: Research: such provenance verifies with no verifier identity; it recommends bundles plus a pinned root (not adopted) | plan/index.yaml#L12318-L12318
+[^21]: Research: such provenance verifies with no verifier identity; it recommends bundles plus a pinned root (not adopted) | plan/index.yaml#L12444-L12444
     > verifying a Sigstore/SLSA attestation requires NO identity from the verifier. Reproduced with no token, no gh config, and inside a network namespace with no interface at all: exit 0, real certificate chain, correct signer; one flipped byte gives exit 1.
 [^22]: Vault unseal share stored in the host OS keychain | openspec/specs/tillandsias-vault/spec.md#L115-L118
     > The unseal key (the single Shamir share generated by Vault during initialization) SHALL be stored directly in the host OS's native secure keychain (Secret Service/KWallet on Linux, Credential Manager on Windows, Keychain on macOS) under the versioned name `vault-shamir-share-v1`.
-[^23]: Linux clean-room reset clears host credentials and probes the result | scripts/e2e-step2-linux.sh#L15-L38
-    > "$SCRIPT_DIR/clear-vault-host-credentials.sh" 2>&1 | tee "$LOG_DIR/02-clear-credentials.log" || true
-[^24]: Evaluation is refused outside a development-mode window the lane opened | crates/tillandsias-browser-mcp/src/server.rs#L976-L980
+[^23]: A key the initialized store rejects makes the store unopenable: it is wiped once and the person signs in again | crates/tillandsias-headless/src/vault_bootstrap.rs#L1182-L1185
+    > a key the initialized store rejects means the store is unopenable, so it is wiped once and Vault starts afresh, and the person signs in again.
+[^24]: Evaluation is refused outside a development-mode window the lane opened | crates/tillandsias-browser-mcp/src/server.rs#L1016-L1020
     > EVAL_DISABLED: browser.eval needs a development-mode window; open it with browser.open{url, dev: true}
 [^25]: Falsifiability and evidence-is-not-proof invariants | methodology/philosophy.yaml#L69-L71
     > - verification_claims_must_be_falsifiable: true - convergence_requires_stability: true - evidence_is_not_proof: true
@@ -184,53 +185,53 @@ The convergence argument you already have is not a security argument, and the pr
     > Fixed, non-secret dev seed used in debug builds. It lets a locally-built host + guest of the *same* tree interoperate without a release build. It is intentionally NOT a secret
 [^30]: The allowlist table: package registries and cloud namespaces anyone can publish to | docs/cheatsheets/enclave-architecture.md#L144-L156
     > | Package registries | `registry.npmjs.org`, `crates.io`, `pypi.org`, `rubygems.org` | Package installation |
-[^31]: The permissive port binds only to loopback in the proxy container | images/proxy/squid.conf#L70-L78
+[^31]: The permissive port binds only to loopback in the proxy container | images/proxy/squid.conf#L85-L93
     > http_port 127.0.0.1:3129 ssl-bump
-[^32]: Permissive port: allow everything, no source restriction | images/proxy/squid.conf#L146-L149
+[^32]: Permissive port: allow everything, no source restriction | images/proxy/squid.conf#L155-L158
     > http_access allow CONNECT SSL_ports build_port http_access allow build_port
-[^33]: Spec: on the permissive port domain filtering does not apply | openspec/specs/proxy-container/spec.md#L114-L114
+[^33]: Spec: on the permissive port domain filtering does not apply | openspec/specs/proxy-container/spec.md#L180-L180
     > - **AND** domain filtering SHALL NOT apply
-[^35]: The port is kept until a decision is made, not deleted | images/proxy/squid.conf#L39-L44
+[^35]: The port is kept until a decision is made, not deleted | images/proxy/squid.conf#L54-L59
     > That is an operator decision, not a cleanup. Until it is taken, this comment is the honest state.
 [^36]: Network audit: the permissive-port decision still open | plan/issues/network-architecture-audit-2026-07-09.md#L531-L533
     > **STILL OPEN as a decision**, with the false claim removed and the agreement now enforced
-[^37]: Denied runtime traffic gets a TCP reset rather than a 403 | images/proxy/squid.conf#L148-L153
+[^37]: Denied runtime traffic gets a TCP reset rather than a 403 | images/proxy/squid.conf#L157-L162
     > Send a TCP reset instead of an HTTP 403 error for strictly-denied runtime traffic.
-[^38]: The spec still promises an HTTP 403 for denied domains | openspec/specs/proxy-container/spec.md#L109-L109
-    > - **AND** all other domains SHALL be denied with HTTP 403
-[^39]: The owner-only clamp on the CA key, in the stable release's source | crates/tillandsias-headless/src/main.rs#L4151-L4153
+[^38]: The spec also says denied domains get a TCP reset rather than an HTTP error page | openspec/specs/proxy-container/spec.md#L175-L175
+    > - **AND** all other domains SHALL be denied, answered with a TCP reset (`deny_info TCP_RESET`) rather than an HTTP error page
+[^39]: The owner-only clamp on the CA key, in the stable release's source | crates/tillandsias-headless/src/main.rs#L6060-L6062
     > fn enforce_ca_key_mode(key: &Path) -> std::io::Result<()> { use std::os::unix::fs::PermissionsExt; std::fs::set_permissions(key, std::fs::Permissions::from_mode(0o600))
-[^40]: On non-unix targets the clamp is a documented no-op | crates/tillandsias-headless/src/main.rs#L4171-L4173
+[^40]: On non-unix targets the clamp is a documented no-op | crates/tillandsias-headless/src/main.rs#L6080-L6082
     > This is deliberately NOT a security regression on Windows: the key is not protected by mode bits there in the first place, and the enclave's Windows path receives it as a podman secret rather than through this file.
-[^41]: Pre-fix keys are healed down to owner-only on every pass | crates/tillandsias-headless/src/main.rs#L4355-L4357
+[^41]: Pre-fix keys are healed down to owner-only on every pass | crates/tillandsias-headless/src/main.rs#L6424-L6426
     > Heal DOWN to 0600 every call so keys generated before this fix (deliberately world-readable 0644) are repaired without requiring a CA rotation.
 [^43]: State root is persistent and explicitly shared between consumers | images/default/ca-path.txt#L1-L83
     > ${HOME}/.local/state/tillandsias
-[^45]: The planned fix: make the CA directory private by construction | plan/index.yaml#L26013-L26013
+[^45]: The planned fix: make the CA directory private by construction | plan/index.yaml#L26139-L26139
     > CA material is created in a directory that is private by construction
-[^46]: The authenticated push lane is gated on an environment variable that defaults to off | crates/tillandsias-headless/src/main.rs#L14008-L14010
+[^46]: The authenticated push lane is gated on an environment variable that defaults to off | crates/tillandsias-headless/src/main.rs#L17794-L17796
     > std::env::var("TILLANDSIAS_MIRROR_SSHD") .map(|v| v == "1") .unwrap_or(false)
-[^47]: The mirror's sshd starts only behind that flag | images/git/entrypoint.sh#L524-L525
+[^47]: The mirror's sshd starts only behind that flag | images/git/entrypoint.sh#L655-L656
     > Behind TILLANDSIAS_MIRROR_SSHD=1 until the T11 staged migration flips the default.
 [^48]: The relay wires the GitHub credential helper for any HTTPS origin | images/git/relay-refs.sh#L154-L183
     > case "$REMOTE_URL" in https://*)
 [^49]: The helper checks exact GitHub hosts and refuses others | images/git/git-credential-tillandsias.sh#L69-L83
     > github.com|api.github.com) ;;
-[^50]: The vault container carries an embedded SELinux policy module | crates/tillandsias-headless/src/vault_bootstrap.rs#L4543
+[^50]: The vault container carries an embedded SELinux policy module | crates/tillandsias-headless/src/vault_bootstrap.rs#L4757
     > const VAULT_SELINUX_CIL: &str = include_str!("../../../images/selinux/vault_container.cil");
 [^51]: The Windows guest embeds policies for the control daemon and the vault | crates/tillandsias-windows-tray/src/wsl_lifecycle.rs#L311
     > const SELINUX_VAULT_TE: &str = include_str!("../../../images/selinux/tillandsias_vault.te");
-[^52]: On a rootless Linux host the vault too runs unconfined | crates/tillandsias-headless/src/vault_bootstrap.rs#L4642
+[^52]: On a rootless Linux host the vault too runs unconfined | crates/tillandsias-headless/src/vault_bootstrap.rs#L4856
     > `label=disable` runs the vault container unconfined on the host
-[^53]: The vault launch adds a capability back and omits `--rm` | crates/tillandsias-headless/src/vault_bootstrap.rs#L5043-L5046
+[^53]: The vault launch adds a capability back and omits `--rm` | crates/tillandsias-headless/src/vault_bootstrap.rs#L5314-L5317
     > "--cap-drop".into(), "ALL".into(), "--cap-add".into(), "IPC_LOCK".into(),
-[^54]: A test-quality check that examines only new tests | plan/index.yaml#L14455-L14455
+[^54]: A test-quality check that examines only new tests | plan/index.yaml#L14581-L14581
     > the check is DIFF-SCOPED BY CONSTRUCTION (examines added steps in the outgoing change only) and is structurally incapable of flagging the existing corpus
-[^55]: Serialising a launch now refuses an argv that violates the envelope, in every build profile | crates/tillandsias-podman/src/container_spec.rs#L478-L479
+[^55]: Serialising a launch now refuses an argv that violates the envelope, in every build profile | crates/tillandsias-podman/src/container_spec.rs#L526-L527
     > crate::policy::validate_launch_argv(&argv)?; Ok(argv)
-[^56]: The attached forge launch refuses on a hardening violation | crates/tillandsias-headless/src/main.rs#L15845
+[^56]: The attached forge launch refuses on a hardening violation | crates/tillandsias-headless/src/main.rs#L19711
     > "refusing to launch {container_name}: hardening envelope violation: {err}"
-[^57]: The delegated launch path refuses too | crates/tillandsias-headless/src/main.rs#L15673
+[^57]: The delegated launch path refuses too | crates/tillandsias-headless/src/main.rs#L19519
     > [security] refusing to launch delegated {container_name}: {err}
 [^58]: The rewritten litmus derives its launch flags from the product's declared envelope | openspec/litmus-tests/litmus-podman-idiomatic-security-flags.yaml#L23-L25
     > So the launch argv is now DERIVED from the product's own declared envelope, `MANDATORY_HARDENING_FLAGS` in crates/tillandsias-podman/src/policy.rs
@@ -238,15 +239,15 @@ The convergence argument you already have is not a security argument, and the pr
     > expected_behavior: "CLEANED"
 [^60]: A second scanner refuses litmus steps that print the same token on both branches | scripts/lua/check-litmus-steps-can-fail.lua#L7-L9
     > step whose success and failure branches print the SAME token, because such
-[^61]: The build gate fails on it | build.sh#L6452
+[^61]: The build gate fails on it | build.sh#L7894
     > a litmus step prints the same token on success and failure
 [^62]: The second scanner refuses only the identical-token shape, by design | scripts/lua/check-litmus-steps-can-fail.lua#L31-L32
     > Only identical tokens are refused, because only then is
-[^63]: Private flags initialized on; serialization remains conditional | crates/tillandsias-podman/src/container_spec.rs#L142-L145
+[^63]: Private flags initialized on; serialization remains conditional | crates/tillandsias-podman/src/container_spec.rs#L150-L153
     > userns_keep_id: true, cap_drop_all: true, no_new_privileges: true, label_disable: true,
-[^64]: The observatory's browser container still launches through the unchecked serialiser | crates/tillandsias-headless/src/main.rs#L15250-L15253
+[^64]: The observatory's browser container still launches through the unchecked serialiser | crates/tillandsias-headless/src/main.rs#L19090-L19093
     > let browser_container_name = format!("tillandsias-browser-observatorium-{project_name}");
-[^65]: The repo's own admission that enforcement depends on call order | crates/tillandsias-headless/src/main.rs#L15654-L15656
+[^65]: The repo's own admission that enforcement depends on call order | crates/tillandsias-headless/src/main.rs#L19500-L19502
     > An invariant that depends on call order is one refactor from being false, and this one decides whether a container runs unhardened.
 [^66]: The one shared reader of the flag: a blank value is refused | crates/tillandsias-control-wire/src/secure_wire_mode.rs#L85-L126
     > is set but empty. Blank does NOT mean
@@ -256,18 +257,18 @@ The convergence argument you already have is not a security argument, and the pr
     > BASELINE is 0 today: every reader was converted (972-umik commit B), so the ratchet is now effectively a refusal.
 [^69]: Test pins the encrypted default through the shared parser | crates/tillandsias-control-wire/src/secure_wire_mode.rs#L159-L165
     > parse_secure_wire_mode(Err(VarError::NotPresent)).unwrap(), SecureWireMode::On,
-[^70]: The Windows guest's service unit carries no secure-wire line | crates/tillandsias-windows-tray/src/wsl_lifecycle.rs#L1986-L1987
+[^70]: The Windows guest's service unit carries no secure-wire line | crates/tillandsias-windows-tray/src/wsl_lifecycle.rs#L2456-L2457
     > Environment=TILLANDSIAS_VAULT_API_BASE_URL=https://vault:8200
 [^71]: The VM image's default service unit carries no environment at all | images/vm/bootstrap/20-tillandsias.sh#L92-L104
     > ExecStart=/usr/local/bin/tillandsias-headless --listen-vsock 42420
-[^72]: The Linux lane asserts transitive coverage as a property over what is staged | .github/workflows/release.yml#L341-L343
+[^72]: The Linux lane asserts transitive coverage as a property over what is staged | .github/workflows/release.yml#L414-L416
     > This asserts the PROPERTY over whatever is actually staged, so an asset added later cannot slip through unverifiable just because nobody added a line for it.
-[^73]: The macOS lane signs an allow-list of three assets, and its checksum manifest is not among them | .github/workflows/release.yml#L597
+[^73]: The macOS lane signs an allow-list of three assets, and its checksum manifest is not among them | .github/workflows/release.yml#L708
     > for artifact in tillandsias-tray-*-macos-arm64.tar.gz Tillandsias.dmg install-macos.sh; do
-[^74]: The Windows lane's coverage check, why it follows the transitive path, and the allow-list it blames for an installer shipping bare | .github/workflows/release.yml#L912-L913
+[^74]: The Windows lane's coverage check, why it follows the transitive path, and the allow-list it blames for an installer shipping bare | .github/workflows/release.yml#L1055-L1056
     > The check follows the TRANSITIVE path rather than counting unsigned files
-[^75]: The Linux installer fetches the manifest over the same channel and continues without it | scripts/install.sh#L264
-    > say "SHA256SUMS not available; skipping checksum verification."
+[^75]: The Linux installer stops when it cannot check the download, unless explicitly overridden | scripts/install.sh#L253-L256
+    > never install a binary that could not be checked. Each of these used to print "skipping checksum verification" and install anyway: no SHA256SUMS, the asset not listed in it, no sha256sum on PATH. Each now stops with one plain sentence;
 [^76]: The Windows installer compares a hash from the fetched manifest only | scripts/install-windows.ps1#L852-L857
     > SHA-256 mismatch for ${ZipName}: expected $Expected, got $Actual
 [^77]: The macOS installer likewise | scripts/install-macos.sh#L166-L166
@@ -278,36 +279,36 @@ The convergence argument you already have is not a security argument, and the pr
     > The updater SHALL select the correct artifact for the current platform and handle platform-specific execution constraints.
 [^80]: Sigstore/in-toto provenance studied for another channel | plan/issues/homebrew-harness-distribution-research-2026-07-11.md#L27-L31
     > every bottle built by Homebrew CI carries a **Sigstore/in-toto build-provenance attestation** (SLSA Build L2)
-[^81]: The Linux soft reset keeps the Vault store and both keyring entries | crates/tillandsias-headless/src/main.rs#L11641-L11641
+[^81]: The Linux soft reset keeps the Vault store and both keyring entries | crates/tillandsias-headless/src/main.rs#L14858-L14858
     > the keyring entries vault-shamir-share-v1 and vault-root-token-v1 — never cleared by a reset
-[^83]: Where no keyring is available the share is written to a fallback file in the cache directory | crates/tillandsias-headless/src/vault_bootstrap.rs#L5351
-    > using fallback file (expected in VM guest and headless environments)
-[^84]: Inside a VM guest both fallback writes are always attempted | crates/tillandsias-headless/src/vault_bootstrap.rs#L3167-L3168
-    > BOTH writes are always ATTEMPTED — a token failure must never skip the share, because the share is the half that arms the wipe.
-[^85]: The "share present in keychain" check falls through to the file | crates/tillandsias-headless/src/vault_bootstrap.rs#L3329-L3330
-    > The FALLBACK half of has_shamir_share_in_keyring: the whole predicate inside
-[^86]: The preserve guard and the log line the smoke runs observed | crates/tillandsias-headless/src/vault_bootstrap.rs#L4928
+[^83]: The launcher deletes plaintext credential files older builds left behind | crates/tillandsias-headless/src/vault_bootstrap.rs#L103-L107
+    > Nothing writes or reads them now; these names exist only so the purge can delete what an older build left behind.
+[^84]: Inside a VM guest the share is held in memory only | crates/tillandsias-headless/src/vault_bootstrap.rs#L3553-L3554
+    > the in-VM credential files and their writer are gone. A guest holds the share and root token in memory only, as the host delivered them.
+[^85]: The unseal key is read from the OS keyring on every launch | crates/tillandsias-headless/src/vault_bootstrap.rs#L1178-L1181
+    > The unseal key is read from the OS keyring (or the host's in-memory delivery in a guest) on EVERY launch,
+[^86]: The preserve guard and the log line the smoke runs observed | crates/tillandsias-headless/src/vault_bootstrap.rs#L5199
     > [tillandsias-vault] preserving existing data volume (Shamir share present in keychain)
-[^87]: Spec: every persistent on-disk copy of the share is deleted immediately | openspec/specs/tillandsias-vault/spec.md#L140
+[^87]: Spec: every persistent on-disk copy of the share is deleted immediately | openspec/specs/tillandsias-vault/spec.md#L156
     > delete all persistent on-disk copies immediately
-[^90]: The Podman client runs whatever argv it is handed, with no policy call | crates/tillandsias-podman/src/client.rs#L1011-L1013
+[^90]: The Podman client runs whatever argv it is handed, with no policy call | crates/tillandsias-podman/src/client.rs#L1045-L1047
     > let mut full_args = vec!["run".to_string()]; full_args.extend_from_slice(args); match self.execute(OperationKind::Container, &full_args).await {
 [^91]: Why the CA directory moved: /tmp is volatile by design and swept on reboot | images/default/ca-path.txt#L36-L38
     > /tmp works everywhere and is the bug — volatile by design, cleared on reboot and swept by systemd-tmpfiles
 [^92]: Why label=disable: no `:z`/`:Z` relabelling, so bind mounts work under SELinux hosts | openspec/specs/podman-orchestration/spec.md#L110-L110
     > no `:z` or `:Z` suffix is needed because `--security-opt=label=disable` disables SELinux confinement for the container process
-[^93]: The macOS host writes the secure-wire flag into the guest's service unit | crates/tillandsias-vm-layer/src/vz.rs#L1437
+[^93]: The macOS host writes the secure-wire flag into the guest's service unit | crates/tillandsias-vm-layer/src/vz.rs#L2080
     > Environment=TILLANDSIAS_SECURE_CONTROL_WIRE=__SECURE_CONTROL_WIRE__
 [^94]: Why the flag is applied — SELinux relabelling would otherwise break the bind mount | docs/audits/browser-isolation-audit-2026-04-30.md#L58
     > | `--security-opt=label=disable` | ✅ | Required for Silverblue bind mounts |
-[^95]: The observatorium web launch serialises without the policy call | crates/tillandsias-headless/src/main.rs#L15210
+[^95]: The observatorium web launch serialises without the policy call | crates/tillandsias-headless/src/main.rs#L19050
     > .build_run_args()
-[^96]: The proxy launch is assembled as a raw argv the checker never sees | crates/tillandsias-headless/src/main.rs#L4544
-    > fn build_proxy_run_args(certs_dir: &Path, image: &str) -> Vec<String> {
-[^97]: The mirror launch is assembled the same way | crates/tillandsias-headless/src/main.rs#L5642
+[^96]: The proxy launch is assembled as a raw argv the checker never sees | crates/tillandsias-headless/src/main.rs#L6630-L6630
+    > fn build_proxy_run_args(image: &str) -> Vec<String> {
+[^97]: The mirror launch is assembled the same way | crates/tillandsias-headless/src/main.rs#L7640
     > fn build_git_run_args(
-[^98]: What the checker refuses beside a missing flag | crates/tillandsias-podman/src/policy.rs#L189-L193
-    > if arg == "--privileged" || arg.starts_with("--privileged=") || flag_value(arg, next, "--userns").is_some_and(|value| value != "keep-id") || flag_value(arg, next, "--cap-add").is_some_and(|value| value == "ALL")
+[^98]: What the checker refuses beside a missing flag | crates/tillandsias-podman/src/policy.rs#L307-L310
+    > if arg == "--privileged" || arg.starts_with("--privileged=") || flag_value(arg, next, "--userns").is_some_and(|value| !is_keep_id(value)) || flag_value(arg, next, "--cap-add").is_some_and(|value| value == "ALL")
 [^99]: The gate's pass token names the tree it checked | plan/archive/packets-2026-08.yaml#L48763
     > a green gate now issues a one-shot pass token naming the tree it validated
 
@@ -317,7 +318,7 @@ The convergence argument you already have is not a security argument, and the pr
 [^101]: Capability probe ignores command exit status before declaring success | openspec/litmus-tests/litmus-podman-idiomatic-security-flags.yaml#L111-L114
     > expected_behavior: "CAPABILITIES_DROPPED"
 
-[^102]: CA directory creation uses ordinary create_dir_all, followed by refresh decision | crates/tillandsias-headless/src/main.rs#L4211-L4212
+[^102]: CA directory creation uses ordinary create_dir_all, followed by refresh decision | crates/tillandsias-headless/src/main.rs#L6257-L6258
     > std::fs::create_dir_all(&certs_dir) .map_err(|e| format!("Failed to create CA directory: {e}"))?;
 
 [^103]: Host derives the control key from the build-time guest digest | crates/tillandsias-secure-channel/src/lib.rs#L157-L182
@@ -336,17 +337,17 @@ The convergence argument you already have is not a security argument, and the pr
     > Validates ledger YAML, then synchronously relays the proposed ref transaction
     > upstream before accepting it locally. A client success therefore means the
     > configured upstream has durably accepted the same atomic ref set.
-[^109]: Spec: the share lives only in an unlocking keyring, with no persisted fallback share file | openspec/specs/tillandsias-vault/spec.md#L436-L439
+[^109]: Spec: the share lives only in an unlocking keyring, with no persisted fallback share file | openspec/specs/tillandsias-vault/spec.md#L452-L455
     > There is NO persisted fallback share file: where the keyring is unavailable the share stays in process memory or on tmpfs for the life of the process and is gone with it
-[^110]: The credential clearer is uninstall-only and has no caller yet | crates/tillandsias-headless/src/vault_bootstrap.rs#L3778-L3782
+[^110]: The credential clearer is uninstall-only and has no caller yet | crates/tillandsias-headless/src/vault_bootstrap.rs#L4078-L4082
     > UNINSTALL-ONLY (order 1437-qza3, operator directive 2026-09-27). No reset may call this: the store and the unseal material are operator data that survive every destructive reset
-[^111]: The Linux soft reset runs no credential clearer and deletes no store | crates/tillandsias-headless/src/main.rs#L11604-L11606
+[^111]: The Linux soft reset runs no credential clearer and deletes no store | crates/tillandsias-headless/src/main.rs#L14786-L14788
     > No credential clearer and no store deletion: the store is a host directory the podman reset cannot reach.
 [^115]: Open defect: the Windows installer never verifies a cosign signature | plan/index.d/20261008t234534z-1562-leaked-test-creds-and-installer-cosign-yolanda-windows.yaml#L66-L66
     > install-windows.ps1 checks the downloaded zip against SHA256SUMS-windows but never verifies a cosign signature
 [^116]: Open defect: nothing verifies the install entry point itself | plan/index.d/20260922t152446z-1361-pwjz-the-entry-point-verifies-everything-but-itself-pirria.yaml#L23-L24
     > (a) the install path verifies its own published cosign bundle before executing, or
-[^117]: The mirror hook can refuse pushes by a seed read from the integration branch, when the seed enforces | images/git/pre-receive-hook.sh#L169-L177
+[^117]: The mirror hook can refuse pushes by a seed read from the integration branch, when the seed enforces | images/git/pre-receive-hook.sh#L174-L182
     > enforced the push is rejected BEFORE the relay, so nothing reaches upstream
 [^118]: A build check refuses any code path that hands a URL to a host browser | scripts/lua/check-no-host-browser-launch.lua#L4-L6
     > host browser. Refuse any call in crates/ that can hand a URL to the host's
@@ -354,5 +355,5 @@ The convergence argument you already have is not a security argument, and the pr
     > ### Requirement: browser.eval is disabled by default in v1
 [^120]: The secrets spec: podman's secret store is no longer the transport, because it is plaintext on durable disk | openspec/specs/podman-secrets-integration/spec.md#L24-L27
     > secret store is no longer the transport: its file driver, and the copy podman
-[^121]: The unseal key is handed to the vault as a file on tmpfs, never as a podman secret | crates/tillandsias-headless/src/vault_bootstrap.rs#L4149-L4153
-    > 1118-fqfk: the unseal key is handed to the vault container as a file on
+[^121]: The unseal key is a tmpfs file written for the launch, never a podman secret | crates/tillandsias-headless/src/vault_bootstrap.rs#L5231-L5232
+    > the unseal key is a tmpfs file written for this launch, not a podman secret (whose file driver, and every container copy, is on disk).
